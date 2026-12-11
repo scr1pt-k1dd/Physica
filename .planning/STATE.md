@@ -1,5 +1,16 @@
 # Current project state
 
+## Milestone 0.3 published — 2026-12-11
+
+[Physica v0.3.0](https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.3.0)
+is published as a prerelease from 25bddfe. Both fresh downloads match local and
+GitHub digests. V1-GATE-03 is complete; retained 232-test, review and native gates
+are unchanged. Publication evidence: `.planning/reports/v03-publication.md`.
+Next: approve 0.4 model/observation ownership and implement rotation, rotating
+frames, gravity and spatial presentation. Full v1 remains incomplete (10/40
+accepted experiments, 0/10 labs). Historical next-action statements below are
+superseded by this checkpoint.
+
 ## 0.3 sandbox accepted locally; release gates in progress — 2026-12-11
 
 Scene schema-3, bounded planar physics/stepping, worker lifecycle, editor and

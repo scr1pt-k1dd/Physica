@@ -2126,7 +2126,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "V1-CONTACT-03",
         "V1-EDITOR-03",
@@ -2157,7 +2157,7 @@
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
       ],
-      "report": ".planning/reports/v03-integration.md"
+      "report": ".planning/reports/v03-publication.md"
     },
     {
       "id": "V1-GATE-04",
