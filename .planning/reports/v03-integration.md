@@ -76,8 +76,9 @@ reopened captures were replaced using a persistent pointer and inspected.
   projection, matching the independent isolated-row reference. Final binary SHA:
   `5cda329f952f9d837b4e5256f053eb13aef57ea3e6f4982aeb7afd07b3c8660f`.
 - Core/persistence commit: c19f903. Post-integration targeted core/project/physics/
-  integrator/runtime package tests PASS. Remaining source commits and 0.3
-  package/tag/publication/remote-download verification: PENDING.
+  integrator/runtime package tests PASS. Dynamics/runtime commit: 2fd9450. Post-integration workspace tests PASS, 232.
+  UI/docs/version source integration accepted; package/tag/publication/remote-
+  download verification: PENDING.
 
 This planar milestone adds no distinct experiment identities or labs to the v1
 inventory: 10/40 experiments, 0/10 labs. Only disks collide, with no walls/ground,
@@ -85,3 +86,13 @@ inventory: 10/40 experiments, 0/10 labs. Only disks collide, with no walls/groun
 constraint corrections can change energy/angular momentum; fixed supports can
 exchange momentum. See `docs/SANDBOX.md` and source equations/limits. Existing
 0.2 ODE solver choices are never offered for constrained/contact scenes.
+
+## Final optimized recovery smoke
+
+On the final optimized binary, opening a malformed scene mass quantity with
+unit m was rejected with a canonical kg/dimension error. The accepted disk run
+stayed paused at t=0.01 s / 2 samples with its ±3.36 N*s diagnostics. A subsequent
+step advanced it to t=0.02 s / 3 samples. Opening the system chooser and cancelling
+retained that accepted run. Captures `release-invalid-open.png` and
+`release-open-cancelled.png` record both states. The final 19-file independent
+manifest matches current source; historical manifests remain labelled as such.

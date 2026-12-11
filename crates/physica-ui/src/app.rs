@@ -75,6 +75,8 @@ pub struct PhysicaApp {
     scene: SceneView,
     plot: PlotPanel,
     scientific: crate::scientific_view::ScientificView,
+    sandbox: crate::sandbox::SandboxPanel,
+    show_sandbox: bool,
     solver: SolverConfig,
     model_metadata: Option<Arc<ModelMetadata>>,
     draft: BTreeMap<String, f64>,
@@ -106,6 +108,8 @@ impl PhysicaApp {
             scene: SceneView::default(),
             plot: PlotPanel::default(),
             scientific: crate::scientific_view::ScientificView::new(),
+            sandbox: crate::sandbox::SandboxPanel::default(),
+            show_sandbox: false,
             solver: SolverConfig::default(),
             model_metadata: None,
             draft: BTreeMap::new(),
@@ -125,6 +129,10 @@ impl PhysicaApp {
         };
         app.select_experiment(Experiment::Pendulum);
         app
+    }
+
+    pub fn select_scene_editor(&mut self) {
+        self.show_sandbox = true;
     }
 
     fn command(&mut self, command: RuntimeCommand) -> Option<u64> {
@@ -918,6 +926,20 @@ impl PhysicaApp {
     fn show(&mut self, ui: &mut egui::Ui) {
         self.drain_runtime();
         self.poll_file_operation();
+        self.sandbox.poll();
+        if ui.input_mut(|input| consume_exact_key(input, egui::Modifiers::COMMAND, egui::Key::E)) {
+            self.show_sandbox = !self.show_sandbox;
+        }
+        if self.show_sandbox {
+            ui.ctx().request_repaint_after(Duration::from_millis(16));
+            egui::CentralPanel::default().show(ui, |ui| {
+                if ui.button("← Experiments").clicked() {
+                    self.show_sandbox = false;
+                }
+                self.sandbox.ui(ui);
+            });
+            return;
+        }
         if !ui.ctx().egui_wants_keyboard_input() {
             if ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Space)) {
                 let running = self
@@ -952,7 +974,15 @@ impl PhysicaApp {
         ui.ctx().request_repaint_after(Duration::from_millis(16));
         egui::Panel::top("top-bar")
             .frame(egui::Frame::NONE.fill(theme::SURFACE).inner_margin(10.0))
-            .show(ui, |ui| self.top_bar(ui));
+            .show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    if ui.button("SCENE EDITOR").clicked() {
+                        self.show_sandbox = true;
+                    }
+                    ui.label("Ctrl+E");
+                });
+                self.top_bar(ui);
+            });
         egui::Panel::bottom("analysis")
             .resizable(true)
             .default_size(330.0)

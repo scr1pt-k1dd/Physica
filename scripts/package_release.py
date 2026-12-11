@@ -156,6 +156,7 @@ def main():
             "services are required at runtime. Direct ELF dependencies are recorded\n"
             "in SYSTEM_LIBRARIES.txt; other graphics/desktop libraries load dynamically.\n\n"
             "Open examples/oscillators/*.physica or examples/mechanics/*.physica.\n"
+            "For examples/scenes/*.physica choose SCENE EDITOR, then Open scene.\n"
             f"Read docs/USER_GUIDE.md and docs/releases/v{version}.md. All output is simulated.\n"
             "This is an unsigned prerelease, with no installer or privileged changes.\n"
         )

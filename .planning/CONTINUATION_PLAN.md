@@ -11,9 +11,19 @@ Steps 1–3 complete: codex-auto checked; 0.2 accepted, published and downloaded
 
 ## Current 0.3 acceptance plan
 
-1. **In progress / next action:** resume native editor acceptance on the retained debug binary: create/select/drag, undo/redo, save/reopen through system dialogs, activate/run/pause, inspect observations and export full CSV. Retain screenshots and parse exported data independently. Do not repeat completed 0.2 publication or source implementation.
-2. Reconcile final source against existing independent reviews; fix concrete defects and review any changed scientific behavior. Run formatting, required targeted checks, workspace tests and Clippy serially (`-j 2`), then optimized tests/build/native smoke.
-3. Update STATE/tasks/inventory/NIGHTLY_REPORT and a 0.3 integration report; integrate accepted source in small commits. Prepare version 0.3.0 and package the exact committed source with the tested Linux ARM64 binary.
-4. Verify archive/extraction, publish the authorized 0.3 prerelease, download/compare assets, record publication, then proceed to the next ready v1 task.
+1. Native acceptance COMPLETE: editor creation/drag/undo/multiselect/measurements,
+   SI inspector, save/reopen, worker activation/run/pause and full CSV, with
+   independent analytical exported-data verification. Optimized impact/impulse
+   and malformed/cancelled open smoke COMPLETE.
+2. Final independent reviews and targeted/debug/optimized workspace tests COMPLETE:
+   232 tests, formatting, Clippy and optimized executable build. Core/persistence
+   and physics/runtime integrated as c19f903 and 2fd9450; UI/docs/version ready.
+3. **Current next action:** commit UI/docs/version, package exact 0.3.0 commit,
+   verify extraction/checksums, publish the authorized 0.3 prerelease, download
+   assets and compare local/remote digests. Record publication and push evidence.
+4. After V1-GATE-03 closes, begin the approved 0.4 rotation/space decomposition
+   and contracts with isolated source owners and independent science review.
 
-Full v1 remains governed by docs/V1_RELEASE_CRITERIA.md. Scene milestone acceptance does not establish later experiments, labs, 3D or other-platform native execution.
+Full v1 remains governed by docs/V1_RELEASE_CRITERIA.md. Scene milestone
+acceptance does not establish later experiments, labs, 3D or other-platform
+native execution. Accepted inventory is 10 distinct models and zero labs.

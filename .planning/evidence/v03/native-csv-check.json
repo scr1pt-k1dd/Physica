@@ -1,0 +1,14 @@
+{
+  "samples": 132,
+  "rows": 4884,
+  "time_end_s": 1.31,
+  "max_position_error_m": 0.0038816048429541894,
+  "max_velocity_error_m_s": 3.956729061194153e-05,
+  "simulated": true,
+  "model": "vertical spring m=2 kg, k=20 N/m, g=9.81 m/s^2",
+  "dt_s": 0.01,
+  "substeps": 4,
+  "csv_sha256": "b25c16674477826b18849398497bb1f8ea9b0b1a9f73c579c13cca9ea041ec74",
+  "scene_sha256": "ebd0da318160b0c475a09ab6ef486caa8562f7bf34d4c63994393af0730b4243",
+  "native_resave_byte_identical": true
+}

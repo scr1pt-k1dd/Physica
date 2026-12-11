@@ -2489,7 +2489,7 @@ dependencies = [
 
 [[package]]
 name = "physica-analysis"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "physica-core",
  "rustfft",
@@ -2498,7 +2498,7 @@ dependencies = [
 
 [[package]]
 name = "physica-classical"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "physica-core",
  "physica-integrators",
@@ -2507,7 +2507,7 @@ dependencies = [
 
 [[package]]
 name = "physica-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -2515,14 +2515,14 @@ dependencies = [
 
 [[package]]
 name = "physica-integrators"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "physica-core",
 ]
 
 [[package]]
 name = "physica-project"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "physica-classical",
  "physica-core",
@@ -2533,7 +2533,7 @@ dependencies = [
 
 [[package]]
 name = "physica-runtime"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "approx",
  "crossbeam-channel",
@@ -2546,7 +2546,7 @@ dependencies = [
 
 [[package]]
 name = "physica-ui"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "crossbeam-channel",
  "eframe",

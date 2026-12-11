@@ -13,9 +13,10 @@ The 132-sample/4884-row export matches the vertical spring reference over 1.31 s
 native resave is byte-identical. See `.planning/reports/v03-integration.md`.
 
 Optimized workspace tests (232), Clippy, build and native unequal-disk impact
-smoke pass. Persistence/core integration committed as c19f903; post-commit core,
-project, physical/integrator/runtime package tests pass. Next: commit remaining
-accepted layers, package exact 0.3.0 source, publish and verify assets.
+smoke pass. Persistence/core integration committed as c19f903 and dynamics/runtime as
+2fd9450; post-integration 232 debug workspace tests pass. Scene/editor/measurement
+tasks are accepted. Final UI/docs/version integration is ready; next package
+exact 0.3.0 source, publish and verify assets.
 V1-GATE-03 remains in progress. v0.2.0 is still the latest published milestone;
 10/40 distinct experiments and 0/10 labs remain the accepted inventory.
 

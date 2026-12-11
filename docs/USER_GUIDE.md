@@ -127,3 +127,9 @@ harmonic/damped/driven presets still count as one oscillator model.
 New saves use project schema 2 and retain the method/tolerances. Schema 1 files
 load with their original RK4 settings. CSV adds `solver_config_json` alongside
 solver ID/version. Saving remains an authored project, not a runtime checkpoint.
+
+## Planar scene editor
+
+Choose SCENE EDITOR / Ctrl+E, then Open scene for `examples/scenes/*.physica`.
+See [the sandbox guide](SANDBOX.md) for authoring, separate activation, SI
+measurements, numerical limits and state/continuous CSV semantics.

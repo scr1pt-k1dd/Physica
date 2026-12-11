@@ -1,7 +1,10 @@
 mod app;
 mod catalog;
+mod editor;
 mod education_panel;
 mod plot_panel;
+mod sandbox;
+mod scene_run_view;
 mod scene_view;
 mod scientific_view;
 mod theme;
@@ -48,6 +51,9 @@ fn main() -> eframe::Result<()> {
         options,
         Box::new(move |creation_context| {
             let mut app = app::PhysicaApp::new(creation_context);
+            if arguments.first().is_some_and(|a| a == "--scene-editor") {
+                app.select_scene_editor();
+            }
             if let Some(experiment) = experiment {
                 app.select_experiment(experiment);
             }

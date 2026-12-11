@@ -1145,7 +1145,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "verified",
+      "status": "completed",
       "depends_on": [
         "V1-GATE-02"
       ],
@@ -1178,7 +1178,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "verified",
+      "status": "completed",
       "depends_on": [
         "V1-SCENE-03"
       ],
@@ -1213,7 +1213,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "verified",
+      "status": "completed",
       "depends_on": [
         "V1-SCENE-03"
       ],
@@ -1246,7 +1246,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "verified",
+      "status": "completed",
       "depends_on": [
         "V1-EDITOR-03",
         "V1-CONTACT-03"

@@ -4,6 +4,13 @@ All notable changes to Physica are recorded here.
 
 ## Unreleased
 
+## 0.3.0 — Planar sandbox preview
+
+- Added bounded points/disks, springs/rods/threads/hinges and constant external forces with explicit SI authoring metadata and strict schema-3 migration.
+- Added a worker-owned first-order contact/constraint solver with transactional activation/steps, finite geometry guards and separately labelled impulse/projection diagnostics.
+- Added object creation/deletion, SI inspector, drag/multiselect, compound Undo/Redo, rulers/protractors/probes, observed force/velocity/acceleration vectors, trajectories, plots and full state/continuous CSV.
+- Fixed stale-run export after scene opening, loaded timestep clamping, and dimensionally inconsistent CSV metadata. Independent reviews and native save/reopen/export evidence cover the documented planar scope.
+
 ## 0.2.0 — Classical mechanics preview
 
 - Added eight distinct simulated experiments: uniform-gravity projectile, linear/quadratic drag, sliding incline, Atwood machine, double pendulum, coupled oscillators and finite-compliance elastic contact.

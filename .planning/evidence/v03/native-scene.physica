@@ -1,0 +1,371 @@
+{
+  "format": "physica",
+  "schema_version": 3,
+  "project_id": "scene-project",
+  "title": "Planar scene",
+  "description": "Simulated authored initial conditions",
+  "content": {
+    "kind": "scene2d",
+    "scene": {
+      "bodies": [
+        {
+          "id": 1,
+          "label": "Fixed point",
+          "kind": {
+            "kind": "point_mass"
+          },
+          "motion": "fixed",
+          "mass": {
+            "value_si": 1.0,
+            "dimension": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "kg"
+          },
+          "position": {
+            "value_si": [
+              0.0,
+              1.0
+            ],
+            "dimension": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "m"
+          },
+          "velocity": {
+            "value_si": [
+              0.0,
+              0.0
+            ],
+            "dimension": [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "m/s"
+          },
+          "angle": {
+            "value_si": 0.0,
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "rad"
+          },
+          "angular_velocity": {
+            "value_si": 0.0,
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "rad/s"
+          }
+        },
+        {
+          "id": 2,
+          "label": "Suspended disk",
+          "kind": {
+            "kind": "uniform_disk",
+            "radius": {
+              "value_si": 0.2,
+              "dimension": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "m"
+            }
+          },
+          "motion": "dynamic",
+          "mass": {
+            "value_si": 2.0,
+            "dimension": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "kg"
+          },
+          "position": {
+            "value_si": [
+              0.0,
+              0.0
+            ],
+            "dimension": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "m"
+          },
+          "velocity": {
+            "value_si": [
+              0.0,
+              0.0
+            ],
+            "dimension": [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "m/s"
+          },
+          "angle": {
+            "value_si": 0.0,
+            "dimension": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "rad"
+          },
+          "angular_velocity": {
+            "value_si": 0.0,
+            "dimension": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": 3,
+          "label": "Suspension spring",
+          "a": {
+            "kind": "body",
+            "body": 1,
+            "local_position": {
+              "value_si": [
+                0.0,
+                0.0
+              ],
+              "dimension": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "m"
+            }
+          },
+          "b": {
+            "kind": "body",
+            "body": 2,
+            "local_position": {
+              "value_si": [
+                0.0,
+                0.0
+              ],
+              "dimension": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "m"
+            }
+          },
+          "kind": {
+            "kind": "spring",
+            "rest_length": {
+              "value_si": 1.0,
+              "dimension": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "m"
+            },
+            "stiffness": {
+              "value_si": 20.0,
+              "dimension": [
+                0,
+                1,
+                -2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "N/m"
+            },
+            "damping": {
+              "value_si": 0.0,
+              "dimension": [
+                0,
+                1,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "unit": "N*s/m"
+            }
+          }
+        }
+      ],
+      "forces": [],
+      "gravity": {
+        "value_si": [
+          0.0,
+          -9.81
+        ],
+        "dimension": [
+          1,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit": "m/s^2"
+      },
+      "contact": {
+        "enabled": true,
+        "restitution": {
+          "value_si": 1.0,
+          "dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unit": "1"
+        },
+        "friction": {
+          "value_si": 0.0,
+          "dimension": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unit": "1"
+        }
+      }
+    }
+  },
+  "run_settings": {
+    "kind": "scene2d",
+    "settings": {
+      "solver_id": "scene-sequential-impulse",
+      "solver_version": 1,
+      "substeps": 4,
+      "velocity_iterations": 32,
+      "position_iterations": 16,
+      "position_tolerance": {
+        "value_si": 1e-6,
+        "dimension": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit": "m"
+      },
+      "velocity_tolerance": {
+        "value_si": 1e-6,
+        "dimension": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit": "m/s"
+      },
+      "restitution_cutoff": {
+        "value_si": 0.0,
+        "dimension": [
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit": "m/s"
+      }
+    }
+  },
+  "dt_s": 0.01,
+  "max_steps": 10000,
+  "data_provenance": "simulated"
+}
