@@ -1281,7 +1281,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -1304,7 +1304,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v04-integration.md"
     },
     {
       "id": "V1-FRAME-04",
@@ -1313,7 +1314,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -1336,7 +1337,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v04-integration.md"
     },
     {
       "id": "V1-GRAV-04",
@@ -1345,7 +1347,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -1368,7 +1370,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v04-integration.md"
     },
     {
       "id": "V1-VIEW3-04",
@@ -1377,7 +1380,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-ROT-04"
       ],
@@ -1400,7 +1403,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v04-integration.md"
     },
     {
       "id": "V1-WAVE-05",

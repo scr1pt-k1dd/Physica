@@ -10,10 +10,10 @@ integration, independent reviews, 232 debug/optimized tests, Clippy/native gates
 archive verification and publication with fresh downloads. v0.3.0 is tagged at
 25bddfe; see reports/v03-publication.md. Do not repeat completed acceptance.
 
-Current next step: approve the 0.4 model and spatial-observation contract; assign
-isolated rotation and frames/gravity source owners plus independent scientific
-review. Root owns shared exports, catalogue/project/worker integration and spatial
-viewport. Implement and check targeted batches, then final workspace/native gates,
+Current next step: implement approved contracts/spatial-models.md. Rotation and
+gravity owners use isolated worktrees; independent reviewer checks science. Root
+implements frames.rs plus shared exports, catalogue/project/worker integration
+and spatial viewport. Implement and check targeted batches, then final workspace/native gates,
 version/package/publication. Update this plan at each integration.
 
 After 0.4 continue 0.5–1.0 per V1_EXECUTION_PLAN.md and docs/V1_RELEASE_CRITERIA.md.
