@@ -1145,7 +1145,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-GATE-02"
       ],
@@ -1168,7 +1168,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v1-scene-contract.md"
     },
     {
       "id": "V1-CONTACT-03",

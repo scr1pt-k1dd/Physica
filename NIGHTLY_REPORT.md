@@ -1,5 +1,16 @@
 # Physica development report
 
+## 0.3 authored domain integrated — 2026-12-11
+
+Approved `.planning/contracts/scene-authoring.md` after independent review.
+Imported the unchanged isolated core scene implementation from `67c41af`:
+points/disks, four link kinds, forces, stable IDs and finite/count/reference
+validation. Ten core tests and all-target core Clippy pass after integration.
+V1-SCENE-03 remains in progress: strict schema-3 persistence is being implemented
+in `Physica-documents`, while the independent reviewer specifies the separate
+scene-stepping contract. No scene dynamics/editor completion is claimed.
+
+
 ## Milestone 0.2 published — 2026-12-11
 
 [Physica v0.2.0](https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.2.0) is published as a prerelease. Tag source `a1c73eb`; both downloaded assets match local and GitHub hashes. Package needs Linux ARM64/glibc 2.43 and graphical libraries. See `.planning/reports/v02-publication.md`. V1-GATE-02 is complete; current next action is 0.3 scene authoring/persistence under the integration-owner-approved contract.

@@ -4,6 +4,7 @@
 mod error;
 mod model;
 mod observation;
+mod scene;
 mod solver;
 mod units;
 
@@ -13,6 +14,10 @@ pub use model::{
     StateVariable, validate_state, validate_time,
 };
 pub use observation::{DataProvenance, Observable, ObservationSample, RunMetadata};
+pub use scene::{
+    Anchor2d, AppliedForce2d, Body2d, BodyKind2d, BodyMotion2d, ContactSettings2d, EntityId,
+    Link2d, LinkKind2d, Scene2d,
+};
 pub use units::Dimension;
 
 pub use solver::{SolverConfig, SolverDiagnostics, SolverMethod};
