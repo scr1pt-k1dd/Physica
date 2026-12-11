@@ -179,10 +179,26 @@ impl ModelMetadata {
     }
 }
 
+/// Explicit capability for second-order mechanical systems with synchronized
+/// SI state `[q_0, ..., q_(n-1), v_0, ..., v_(n-1)]` and `dq_i/dt = v_i`.
+///
+/// A model opts in only when that layout and equation hold for its complete
+/// state. Coordinates may be angular or translational, as their metadata states.
+/// `velocity_independent` asserts that every acceleration depends only on
+/// coordinates and time, permitting position-based Verlet/leapfrog methods.
+/// It does not assert Hamiltonian structure, conservativity, or symplecticity.
+/// In particular, standard double-pendulum angle coordinates do not satisfy
+/// velocity independence; viscous damping and magnetic forces do not either.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct MechanicalSystem {
+    pub degrees_of_freedom: usize,
+    pub velocity_independent: bool,
+}
+
 /// Object-safe interface for a continuous ordinary differential equation.
 ///
 /// State components are stored in the SI-canonical units declared in
-/// [`ModelMetadata::state`]. Models with PDE, contact, discrete or stochastic
+/// [`ModelMetadata::state`]. Models with PDE, impulsive contact, discrete or stochastic
 /// evolution must use their own capability rather than pretending to be ODEs.
 pub trait OdeModel: Send + Sync {
     fn metadata(&self) -> &ModelMetadata;
@@ -191,6 +207,12 @@ pub trait OdeModel: Send + Sync {
     fn initial_state(&self) -> Result<Vec<f64>>;
     fn derivative(&self, time_s: f64, state: &[f64], output: &mut [f64]) -> Result<()>;
     fn observe(&self, time_s: f64, state: &[f64]) -> Result<Vec<crate::Observable>>;
+
+    /// Declare second-order layout and acceleration requirements explicitly.
+    /// An even state-vector length alone never establishes this capability.
+    fn mechanical_system(&self) -> Option<MechanicalSystem> {
+        None
+    }
 }
 
 pub fn validate_state(expected_len: usize, state: &[f64]) -> Result<()> {

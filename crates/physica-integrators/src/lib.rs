@@ -1,6 +1,12 @@
 //! Numerical methods. Each method states its own capability and assumptions.
 #![forbid(unsafe_code)]
 
+mod adaptive;
+mod mechanical;
+
+pub use adaptive::{AdaptiveConfig, AdaptiveDiagnostics, AdaptiveRk45, AdaptiveStepResult};
+pub use mechanical::{Leapfrog, SemiImplicitEuler, VelocityVerlet};
+
 use physica_core::{OdeModel, PhysicsError, Result, validate_state, validate_time};
 
 #[derive(Clone, Debug, PartialEq)]

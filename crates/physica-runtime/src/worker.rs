@@ -21,6 +21,12 @@ pub enum RuntimeCommand {
         dt_s: f64,
         max_steps: Option<u64>,
     },
+    SetSolverConfiguration {
+        parameters: ParameterSet,
+        dt_s: f64,
+        max_steps: Option<u64>,
+        solver: physica_core::SolverConfig,
+    },
     /// Return all retained scientific samples, including those skipped by UI.
     ReadObservations(Sender<RecordedRun>),
 }
@@ -96,7 +102,16 @@ pub fn spawn_runtime(
     dt_s: f64,
     max_steps: Option<u64>,
 ) -> physica_core::Result<RuntimeHandle> {
-    let session = SimulationSession::new(model, dt_s, max_steps)?;
+    spawn_runtime_with_solver(model, dt_s, max_steps, Default::default())
+}
+
+pub fn spawn_runtime_with_solver(
+    model: Box<dyn OdeModel>,
+    dt_s: f64,
+    max_steps: Option<u64>,
+    solver: physica_core::SolverConfig,
+) -> physica_core::Result<RuntimeHandle> {
+    let session = SimulationSession::new_with_solver(model, dt_s, max_steps, solver)?;
     let (commands_tx, commands_rx) = bounded(32);
     // Presentation may coalesce stale snapshots. Scientific observations remain
     // owned by the session and are not dropped because the UI is behind.
@@ -185,6 +200,12 @@ fn apply_command(
             dt_s,
             max_steps,
         } => session.configure(parameters, dt_s, max_steps),
+        RuntimeCommand::SetSolverConfiguration {
+            parameters,
+            dt_s,
+            max_steps,
+            solver,
+        } => session.configure_with_solver(parameters, dt_s, max_steps, solver),
         RuntimeCommand::ReadObservations(reply) => {
             reply.try_send(session.recorded_run()).map_err(|_| {
                 physica_core::PhysicsError::Model("observation receiver unavailable".into())

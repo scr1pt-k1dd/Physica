@@ -139,6 +139,15 @@ impl OdeModel for OscillatorModel {
         &self.parameters
     }
 
+    fn mechanical_system(&self) -> Option<physica_core::MechanicalSystem> {
+        Some(physica_core::MechanicalSystem {
+            degrees_of_freedom: 1,
+            // A prescribed time-dependent drive remains compatible; viscous
+            // damping introduces velocity dependence at every nonzero c.
+            velocity_independent: self.typed.damping_coefficient_n_s_m == 0.0,
+        })
+    }
+
     fn with_parameters(&self, parameters: ParameterSet) -> Result<Box<dyn OdeModel>> {
         self.metadata.validate_parameters(&parameters)?;
         let required = |id: &str| {
@@ -360,9 +369,59 @@ fn parameter(
 #[cfg(test)]
 mod tests {
     use physica_core::{Dimension, ModelMetadata, OdeModel, ParameterSet, PhysicsError};
-    use physica_integrators::{Rk4, Stepper};
+    use physica_integrators::{Leapfrog, Rk4, Stepper, VelocityVerlet};
 
     use super::{OscillatorModel, OscillatorParameters};
+
+    #[test]
+    fn undamped_driven_oscillator_supports_verlet_but_every_nonzero_damping_rejects_it() {
+        let model = OscillatorModel::new(OscillatorParameters {
+            drive_amplitude_n: 0.8,
+            drive_angular_frequency_rad_s: 3.0,
+            ..Default::default()
+        })
+        .expect("model");
+        let capability = model.mechanical_system().expect("mechanical system");
+        assert_eq!(capability.degrees_of_freedom, 1);
+        assert!(capability.velocity_independent);
+        for method in [&VelocityVerlet as &dyn Stepper, &Leapfrog] {
+            let mut state = model.initial_state().expect("initial state");
+            for index in 0..200 {
+                state = method
+                    .advance(&model, index as f64 * 0.005, &state, 0.005)
+                    .expect("undamped mechanical step")
+                    .state;
+            }
+            // Exact nonresonant cosine particular solution: m=1, k=16,
+            // F=.8*cos(3t), x(0)=.25 and v(0)=0, evaluated at t=1.
+            let particular = 0.8 / (16.0 - 9.0);
+            let expected = [
+                (0.25 - particular) * 4.0_f64.cos() + particular * 3.0_f64.cos(),
+                -4.0 * (0.25 - particular) * 4.0_f64.sin() - 3.0 * particular * 3.0_f64.sin(),
+            ];
+            for (actual, expected) in state.iter().zip(expected) {
+                assert!((actual - expected).abs() < 2e-4);
+            }
+            for damping in [1e-16, 0.8] {
+                let mut parameters = model.parameters().clone();
+                parameters
+                    .set_from_metadata(model.metadata(), "damping_coefficient", damping)
+                    .expect("nonnegative damping");
+                let damped = model.with_parameters(parameters).expect("damped model");
+                assert!(
+                    !damped
+                        .mechanical_system()
+                        .expect("mechanical system")
+                        .velocity_independent
+                );
+                assert!(
+                    method
+                        .advance(damped.as_ref(), 0.0, &[0.25, 0.0], 0.005)
+                        .is_err()
+                );
+            }
+        }
+    }
 
     // Test fixtures are simulated. These tables and exact reference functions
     // do not call production force/observation code. References are the closed

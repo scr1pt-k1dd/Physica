@@ -101,6 +101,13 @@ impl OdeModel for PendulumModel {
         &self.parameters
     }
 
+    fn mechanical_system(&self) -> Option<physica_core::MechanicalSystem> {
+        Some(physica_core::MechanicalSystem {
+            degrees_of_freedom: 1,
+            velocity_independent: true,
+        })
+    }
+
     fn with_parameters(&self, parameters: ParameterSet) -> Result<Box<dyn OdeModel>> {
         self.metadata.validate_parameters(&parameters)?;
         Ok(Box::new(Self {
@@ -334,9 +341,45 @@ fn positive_period(period: f64) -> Result<f64> {
 #[cfg(test)]
 mod tests {
     use physica_core::{Dimension, OdeModel, PhysicsError};
-    use physica_integrators::{Rk4, Stepper};
+    use physica_integrators::{Rk4, Stepper, VelocityVerlet};
 
     use super::{PendulumModel, PendulumParameters};
+
+    #[test]
+    fn pendulum_declares_mechanical_layout_and_verlet_converges_over_finite_time() {
+        let model = PendulumModel::new(PendulumParameters {
+            length_m: 2.0,
+            gravitational_acceleration_m_s2: 8.0,
+            initial_angle_rad: 0.8,
+            ..Default::default()
+        })
+        .expect("model");
+        let capability = model.mechanical_system().expect("mechanical system");
+        assert_eq!(capability.degrees_of_freedom, 1);
+        assert!(capability.velocity_independent);
+        let run = |method: &dyn Stepper, dt: f64, steps: usize| {
+            let mut state = model.initial_state().expect("initial state");
+            for index in 0..steps {
+                state = method
+                    .advance(&model, index as f64 * dt, &state, dt)
+                    .expect("valid mechanical step")
+                    .state;
+            }
+            state
+        };
+        let reference = run(&Rk4, 0.00025, 4000);
+        let error = |state: Vec<f64>| {
+            state
+                .iter()
+                .zip(&reference)
+                .map(|(actual, expected)| (actual - expected).abs())
+                .fold(0.0, f64::max)
+        };
+        let coarse = error(run(&VelocityVerlet, 0.02, 50));
+        let fine = error(run(&VelocityVerlet, 0.01, 100));
+        assert!(fine < coarse / 3.9, "coarse={coarse}, fine={fine}");
+        assert!(fine < 1e-4);
+    }
 
     #[test]
     fn reference_is_appended_with_radian_units_and_uses_release_angle_at_t0() {

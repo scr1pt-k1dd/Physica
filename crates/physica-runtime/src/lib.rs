@@ -4,5 +4,10 @@
 mod session;
 mod worker;
 
-pub use session::{RecordedRun, RunState, SimulationSession, SimulationSnapshot};
-pub use worker::{CommandError, RuntimeCommand, RuntimeEvent, RuntimeHandle, spawn_runtime};
+pub use session::{
+    RecordedRun, RunState, SimulationSession, SimulationSnapshot, solver_is_supported,
+};
+pub use worker::{
+    CommandError, RuntimeCommand, RuntimeEvent, RuntimeHandle, spawn_runtime,
+    spawn_runtime_with_solver,
+};

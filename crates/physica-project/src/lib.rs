@@ -14,7 +14,7 @@ use std::{
 use physica_core::{DataProvenance, ModelMetadata, ParameterSet, PhysicsError, Result};
 use serde::{Deserialize, Serialize};
 
-pub const CURRENT_SCHEMA_VERSION: u32 = 1;
+pub const CURRENT_SCHEMA_VERSION: u32 = 2;
 pub const MAX_PROJECT_BYTES: u64 = 8 * 1024 * 1024;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -28,6 +28,8 @@ pub struct PhysicaProject {
     pub model_id: String,
     pub model_version: u32,
     pub parameters: ParameterSet,
+    #[serde(default)]
+    pub solver: physica_core::SolverConfig,
     pub dt_s: f64,
     pub max_steps: Option<u64>,
     pub data_provenance: DataProvenance,
@@ -77,6 +79,7 @@ impl PhysicaProject {
                 "the current project schema only creates simulated runs".into(),
             ));
         }
+        self.solver.validate(metadata.state.len())?;
         metadata.validate_parameters(&self.parameters)
     }
 }
@@ -119,8 +122,26 @@ fn decode_project(bytes: &[u8]) -> Result<PhysicaProject> {
     }
     // serde_json retains its default recursion guard. Never enable unbounded_depth
     // for project files supplied by users.
-    serde_json::from_slice(bytes)
-        .map_err(|error| PhysicsError::Model(format!("invalid project JSON: {error}")))
+    // Decode the original bytes into the typed DTO first, retaining serde's
+    // duplicate known-field detection at every typed boundary.
+    let mut project: PhysicaProject = serde_json::from_slice(bytes)
+        .map_err(|error| PhysicsError::Model(format!("invalid project JSON: {error}")))?;
+    let value: serde_json::Value = serde_json::from_slice(bytes)
+        .map_err(|error| PhysicsError::Model(format!("invalid project JSON: {error}")))?;
+    if project.schema_version == 1 {
+        if value.get("solver").is_some() {
+            return Err(PhysicsError::Model(
+                "schema 1 does not define a solver field".into(),
+            ));
+        }
+        project.schema_version = CURRENT_SCHEMA_VERSION;
+        project.solver = Default::default();
+    } else if project.schema_version == CURRENT_SCHEMA_VERSION && value.get("solver").is_none() {
+        return Err(PhysicsError::Model(
+            "schema 2 requires explicit solver settings".into(),
+        ));
+    }
+    Ok(project)
 }
 
 pub fn to_json(project: &PhysicaProject, metadata: &ModelMetadata) -> Result<Vec<u8>> {
@@ -239,6 +260,7 @@ fn read_project(path: &Path) -> Result<Vec<u8>> {
 
 #[cfg(test)]
 mod tests {
+    use crate::CURRENT_SCHEMA_VERSION;
     use std::{
         fs, io,
         path::{Path, PathBuf},
@@ -307,13 +329,14 @@ mod tests {
         let model = PendulumModel::new(Default::default()).expect("model");
         let project = PhysicaProject {
             format: "physica".into(),
-            schema_version: 1,
+            schema_version: CURRENT_SCHEMA_VERSION,
             project_id: "test-project".into(),
             title: "Pendulum test".into(),
             description: String::new(),
             model_id: model.metadata().id.clone(),
             model_version: model.metadata().version,
             parameters: model.parameters().clone(),
+            solver: Default::default(),
             dt_s: 0.001,
             max_steps: Some(1000),
             data_provenance: DataProvenance::Simulated,
@@ -377,7 +400,7 @@ mod tests {
         let models = [pendulum.metadata().clone(), oscillator.metadata().clone()];
         let valid = encoded_value(&project);
         for (field, value) in [
-            ("schema_version", json!(2)),
+            ("schema_version", json!(CURRENT_SCHEMA_VERSION + 1)),
             ("format", json!("other")),
             ("data_provenance", json!("experimental")),
             ("model_id", json!("unsupported.model")),
@@ -484,7 +507,7 @@ mod tests {
         let (model, project) = fixture();
         for (field, value) in [
             ("schema_version", json!(0)),
-            ("schema_version", json!(2)),
+            ("schema_version", json!(CURRENT_SCHEMA_VERSION + 1)),
             ("format", json!("other")),
             ("model_id", json!("unknown.model")),
             ("model_version", json!(2)),

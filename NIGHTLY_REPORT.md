@@ -1,5 +1,24 @@
 # Physica development report
 
+## Recovered Milestone 0.2 acceptance — 2026-12-11
+
+Eight mechanics experiments and four new numerical methods are integrated locally;
+10 distinct experiments now have accepted scoped evidence, with 0/10 labs.
+Final cached formatting, 185 workspace tests, all-target Clippy and optimized
+native build pass. Existing per-model native captures and projectile system-dialog
+save/reopen/CSV evidence are retained, with exact scope in
+`.planning/reports/v02-integration.md`. Independent scientific follow-up reconciles
+the final presentation and release-version changes. The original implementer
+worktrees and all existing changes are preserved.
+
+Next concrete step: commit the accepted 0.2 source/docs, package that exact commit
+with the tested ARM64 binary, extract/check, publish v0.2.0 prerelease and verify
+fresh downloads. Then immediately approve/reconcile the retained 0.3 scene
+contracts and integrate authoring/persistence. Full v1 remains incomplete.
+`codex-auto` session-fork/recovery passes 15 simulated checks and two native forks;
+all invocations retain the explicitly authorized bypass flag and saved cwd.
+
+
 ## Autonomous v1 continuation — 2026-12-11
 
 Canonical repository is https://github.com/scr1pt-k1dd/Physica; `origin` points there, `old-origin` retains the former account. `integrate/v1-road` tracks `origin/integrate/v1-road`. `gh` API identity and ADMIN access are confirmed inside Codex. Preview v0.1.0 is published in the new repository with the original archive and checksum assets; freshly downloaded files match recorded digests. No production code/tag was changed for that copy.

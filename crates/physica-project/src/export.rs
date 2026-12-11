@@ -48,8 +48,18 @@ pub fn observations_csv(
     }
     let parameters = serde_json::to_string(parameters)
         .map_err(|e| PhysicsError::Model(format!("cannot encode export parameters: {e}")))?;
+    metadata.solver_config.validate(
+        metadata
+            .solver_config
+            .component_tolerances
+            .as_ref()
+            .map_or(0, Vec::len),
+    )?;
+    let solver_config = serde_json::to_string(&metadata.solver_config).map_err(|error| {
+        PhysicsError::Model(format!("cannot encode solver configuration: {error}"))
+    })?;
     let mut output = String::from(
-        "time_s,variable_id,value_si,unit,dimension,provenance,model_id,model_version,solver_id,solver_version,dt_s,build_version,parameters_json\r\n",
+        "time_s,variable_id,value_si,unit,dimension,provenance,model_id,model_version,solver_id,solver_version,dt_s,build_version,parameters_json,solver_config_json\r\n",
     );
     let mut last_time = None;
     let mut schema = std::collections::BTreeMap::new();
@@ -103,6 +113,7 @@ pub fn observations_csv(
                 metadata.dt_s.to_string(),
                 metadata.build_version.clone(),
                 parameters.clone(),
+                solver_config.clone(),
             ];
             for (index, field) in fields.iter().enumerate() {
                 if index != 0 {
@@ -146,6 +157,7 @@ mod tests {
             model_id: model.metadata().id.clone(),
             model_version: 1,
             solver_id: "rk4-fixed".into(),
+            solver_config: Default::default(),
             solver_version: "1".into(),
             dt_s: 0.01,
             build_version: "test".into(),
@@ -182,6 +194,7 @@ mod tests {
             model_id: model.metadata().id.clone(),
             model_version: 1,
             solver_id: "rk4-fixed".into(),
+            solver_config: Default::default(),
             solver_version: "1".into(),
             dt_s: 0.01,
             build_version: "test".into(),

@@ -32,6 +32,8 @@ pub struct RunMetadata {
     pub model_version: u32,
     pub solver_id: String,
     pub solver_version: String,
+    #[serde(default)]
+    pub solver_config: crate::SolverConfig,
     pub dt_s: f64,
     pub build_version: String,
     pub provenance: DataProvenance,

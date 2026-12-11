@@ -1,0 +1,97 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.inclined-plane",
+  "title": "Inclined plane with dry friction",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.inclined-plane",
+  "model_version": 1,
+  "parameters": {
+    "friction_coefficient": {
+      "value_si": 0.2,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "1"
+    },
+    "gravity": {
+      "value_si": 9.81,
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s^2"
+    },
+    "incline_angle": {
+      "value_si": 0.5,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_position": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_velocity": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "mass": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

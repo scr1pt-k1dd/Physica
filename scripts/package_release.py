@@ -155,8 +155,8 @@ def main():
             "driver, Wayland or X11, libxkbcommon, fontconfig and desktop file-dialog\n"
             "services are required at runtime. Direct ELF dependencies are recorded\n"
             "in SYSTEM_LIBRARIES.txt; other graphics/desktop libraries load dynamically.\n\n"
-            "Open examples/oscillators/*.physica for the supplied experiments.\n"
-            "Read docs/USER_GUIDE.md and docs/releases/v0.1.0.md. All output is simulated.\n"
+            "Open examples/oscillators/*.physica or examples/mechanics/*.physica.\n"
+            f"Read docs/USER_GUIDE.md and docs/releases/v{version}.md. All output is simulated.\n"
             "This is an unsigned prerelease, with no installer or privileged changes.\n"
         )
         with tarfile.open(archive, "w:gz") as tar:

@@ -4,7 +4,10 @@ use physica_core::{
     DataProvenance, ModelMetadata, ObservationSample, OdeModel, ParameterSet, PhysicsError, Result,
     RunMetadata, validate_state,
 };
-use physica_integrators::{Rk4, Stepper};
+use physica_core::{SolverConfig, SolverDiagnostics, SolverMethod};
+use physica_integrators::{
+    AdaptiveConfig, AdaptiveRk45, Leapfrog, Rk4, SemiImplicitEuler, Stepper, VelocityVerlet,
+};
 
 const MAX_IN_MEMORY_OBSERVATIONS: usize = 100_000;
 const MAX_OBSERVABLES_PER_SAMPLE: usize = 256;
@@ -36,6 +39,7 @@ pub struct SimulationSnapshot {
     pub status: Option<String>,
     pub metadata: RunMetadata,
     pub max_steps: Option<u64>,
+    pub solver_diagnostics: SolverDiagnostics,
 }
 
 /// A consistent copy of retained scientific output at a worker command boundary.
@@ -51,6 +55,8 @@ pub struct RecordedRun {
 pub struct SimulationSession {
     model: Box<dyn OdeModel>,
     stepper: Box<dyn Stepper>,
+    solver: SolverConfig,
+    solver_diagnostics: SolverDiagnostics,
     state: Arc<[f64]>,
     time_s: f64,
     initial_time_s: f64,
@@ -71,6 +77,16 @@ pub struct SimulationSession {
 
 impl SimulationSession {
     pub fn new(model: Box<dyn OdeModel>, dt_s: f64, max_steps: Option<u64>) -> Result<Self> {
+        Self::new_with_solver(model, dt_s, max_steps, SolverConfig::default())
+    }
+
+    pub fn new_with_solver(
+        model: Box<dyn OdeModel>,
+        dt_s: f64,
+        max_steps: Option<u64>,
+        solver: SolverConfig,
+    ) -> Result<Self> {
+        let stepper = make_stepper(&*model, &solver)?;
         if !dt_s.is_finite() || dt_s <= 0.0 {
             return Err(PhysicsError::InvalidTime(
                 "fixed step must be finite and positive".into(),
@@ -94,15 +110,18 @@ impl SimulationSession {
         let metadata = RunMetadata {
             model_id: model.metadata().id.clone(),
             model_version: model.metadata().version,
-            solver_id: "rk4-fixed".into(),
-            solver_version: "1".into(),
+            solver_id: stepper.id().into(),
+            solver_config: solver.clone(),
+            solver_version: stepper.version().into(),
             dt_s,
             build_version: env!("CARGO_PKG_VERSION").into(),
             provenance: DataProvenance::Simulated,
         };
         let mut session = Self {
             model,
-            stepper: Box::new(Rk4),
+            stepper,
+            solver,
+            solver_diagnostics: SolverDiagnostics::default(),
             state: Arc::from(state),
             time_s: 0.0,
             initial_time_s: 0.0,
@@ -192,6 +211,7 @@ impl SimulationSession {
         self.generation = self.generation.saturating_add(1);
         self.run_state = RunState::Paused;
         self.status = None;
+        self.solver_diagnostics = SolverDiagnostics::default();
         self.observations.clear();
         self.retained_bytes = 0;
         self.push_observation(sample)
@@ -204,6 +224,7 @@ impl SimulationSession {
                 "parameter updates must preserve the model schema".into(),
             ));
         }
+        make_stepper(&*new_model, &self.solver)?;
         new_model
             .metadata()
             .validate_parameters(new_model.parameters())?;
@@ -222,6 +243,7 @@ impl SimulationSession {
         self.generation = self.generation.saturating_add(1);
         self.run_state = RunState::Paused;
         self.status = None;
+        self.solver_diagnostics = SolverDiagnostics::default();
         self.observations.clear();
         self.retained_bytes = observation_bytes(&sample);
         self.latest_observation = Some(Arc::clone(&sample));
@@ -231,26 +253,31 @@ impl SimulationSession {
 
     pub fn configure(
         &mut self,
-        parameters: physica_core::ParameterSet,
+        parameters: ParameterSet,
         dt_s: f64,
         max_steps: Option<u64>,
     ) -> Result<()> {
-        if !dt_s.is_finite() || dt_s <= 0.0 {
-            return Err(PhysicsError::InvalidTime(
-                "fixed step must be finite and positive".into(),
+        self.configure_with_solver(parameters, dt_s, max_steps, self.solver.clone())
+    }
+
+    /// Build and validate a complete candidate before replacing the active run.
+    pub fn configure_with_solver(
+        &mut self,
+        parameters: ParameterSet,
+        dt_s: f64,
+        max_steps: Option<u64>,
+        solver: SolverConfig,
+    ) -> Result<()> {
+        let model = self.model.with_parameters(parameters)?;
+        if model.metadata() != self.model.metadata() {
+            return Err(PhysicsError::Model(
+                "configuration must preserve the model schema".into(),
             ));
         }
-        if max_steps == Some(0) {
-            return Err(PhysicsError::InvalidTime(
-                "step limit must be positive".into(),
-            ));
-        }
-        self.update_parameters(parameters)?;
-        self.dt_s = dt_s;
-        self.max_steps = max_steps;
-        self.metadata.model_id = self.model_metadata.id.clone();
-        self.metadata.model_version = self.model_metadata.version;
-        self.metadata.dt_s = dt_s;
+        let mut candidate = Self::new_with_solver(model, dt_s, max_steps, solver)?;
+        candidate.generation = self.generation.saturating_add(1);
+        candidate.revision = self.revision.saturating_add(1);
+        *self = candidate;
         Ok(())
     }
 
@@ -268,6 +295,7 @@ impl SimulationSession {
             status: self.status.clone(),
             metadata: self.metadata.clone(),
             max_steps: self.max_steps,
+            solver_diagnostics: self.solver_diagnostics.clone(),
         }
     }
 
@@ -295,11 +323,38 @@ impl SimulationSession {
                 "step does not advance finite representable simulation time".into(),
             ));
         }
-        let result = self
-            .stepper
-            .advance(&*self.model, start_time, &self.state, self.dt_s)?;
+        let (result, diagnostics) = if self.solver.method == SolverMethod::AdaptiveRk45 {
+            let adaptive = adaptive_stepper(&self.solver)?;
+            let result = adaptive.advance_with_diagnostics(
+                &*self.model,
+                start_time,
+                &self.state,
+                next_time - start_time,
+            )?;
+            let diagnostics = SolverDiagnostics {
+                derivative_evaluations: result.step.diagnostics.derivative_evaluations,
+                accepted_substeps: result.diagnostics.accepted_substeps,
+                rejected_substeps: result.diagnostics.rejected_substeps,
+                scaled_local_error: Some(result.diagnostics.max_scaled_error),
+            };
+            (result.step, diagnostics)
+        } else {
+            let result = self.stepper.advance(
+                &*self.model,
+                start_time,
+                &self.state,
+                next_time - start_time,
+            )?;
+            let diagnostics = SolverDiagnostics {
+                derivative_evaluations: result.diagnostics.derivative_evaluations,
+                accepted_substeps: 1,
+                ..Default::default()
+            };
+            (result, diagnostics)
+        };
         let sample = self.make_observation(next_time, &result.state)?;
         self.check_observation_budget(&sample)?;
+        self.solver_diagnostics = diagnostics;
         self.state = Arc::from(result.state);
         self.step_index = next_index;
         self.time_s = next_time;
@@ -342,6 +397,52 @@ impl SimulationSession {
         }
         Ok(())
     }
+}
+
+/// A method is applicable only when the model explicitly declares its layout.
+pub fn solver_is_supported(model: &dyn OdeModel, method: SolverMethod) -> bool {
+    match method {
+        SolverMethod::Rk4 | SolverMethod::AdaptiveRk45 => true,
+        SolverMethod::SemiImplicitEuler => model.mechanical_system().is_some_and(|system| {
+            system.degrees_of_freedom > 0
+                && system.degrees_of_freedom.checked_mul(2) == Some(model.metadata().state.len())
+        }),
+        SolverMethod::VelocityVerlet | SolverMethod::Leapfrog => {
+            model.mechanical_system().is_some_and(|system| {
+                system.velocity_independent
+                    && system.degrees_of_freedom > 0
+                    && system.degrees_of_freedom.checked_mul(2)
+                        == Some(model.metadata().state.len())
+            })
+        }
+    }
+}
+
+fn adaptive_stepper(solver: &SolverConfig) -> Result<AdaptiveRk45> {
+    AdaptiveRk45::new(AdaptiveConfig {
+        rtol: solver.relative_tolerance,
+        atol: solver.absolute_tolerance,
+        component_atol: solver.component_tolerances.clone(),
+        ..Default::default()
+    })
+}
+
+fn make_stepper(model: &dyn OdeModel, solver: &SolverConfig) -> Result<Box<dyn Stepper>> {
+    solver.validate(model.metadata().state.len())?;
+    if !solver_is_supported(model, solver.method) {
+        return Err(PhysicsError::Model(format!(
+            "{} is not applicable to {} with these parameters",
+            solver.method.label(),
+            model.metadata().title
+        )));
+    }
+    Ok(match solver.method {
+        SolverMethod::Rk4 => Box::new(Rk4),
+        SolverMethod::SemiImplicitEuler => Box::new(SemiImplicitEuler),
+        SolverMethod::VelocityVerlet => Box::new(VelocityVerlet),
+        SolverMethod::Leapfrog => Box::new(Leapfrog),
+        SolverMethod::AdaptiveRk45 => Box::new(adaptive_stepper(solver)?),
+    })
 }
 
 fn validate_observation(

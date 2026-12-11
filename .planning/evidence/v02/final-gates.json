@@ -1,0 +1,8 @@
+{
+  "binary_sha256": "0784ebc61ca3a99f0a1f12fd2c4b5da8db84595d0397d70a9b2368b1c642c977",
+  "workspace_tests": 185,
+  "cargo_jobs": 2,
+  "target": "aarch64-unknown-linux-gnu",
+  "native_evidence": ".planning/evidence/v02/",
+  "debug_test_log_sha256": "fa00d011ccb87039e1844d96cf99ccc501e6e302f1cd7306cc737139151f1554"
+}

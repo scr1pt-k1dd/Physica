@@ -1,9 +1,11 @@
 use std::{collections::BTreeMap, path::PathBuf, sync::Arc, time::Duration};
 
 use eframe::egui;
-use physica_core::{DataProvenance, ModelMetadata, ParameterSet};
+use physica_core::{DataProvenance, ModelMetadata, ParameterSet, SolverConfig, SolverMethod};
 use physica_project::{PhysicaProject, load_supported, save_atomic, save_observations_csv};
-use physica_runtime::{RunState, RuntimeCommand, RuntimeEvent, SimulationSnapshot, spawn_runtime};
+use physica_runtime::{
+    RunState, RuntimeCommand, RuntimeEvent, SimulationSnapshot, spawn_runtime_with_solver,
+};
 
 use crate::{
     catalog::{self, Experiment},
@@ -46,7 +48,7 @@ impl FileAction {
 
 enum FileCompletion {
     Cancelled,
-    Opened(PathBuf, PhysicaProject),
+    Opened(PathBuf, Box<PhysicaProject>),
     Saved(PathBuf),
     CsvDestination(PathBuf),
     Exported(PathBuf, usize),
@@ -72,6 +74,8 @@ pub struct PhysicaApp {
     snapshot: Option<SimulationSnapshot>,
     scene: SceneView,
     plot: PlotPanel,
+    scientific: crate::scientific_view::ScientificView,
+    solver: SolverConfig,
     model_metadata: Option<Arc<ModelMetadata>>,
     draft: BTreeMap<String, f64>,
     template: Option<Experiment>,
@@ -101,6 +105,8 @@ impl PhysicaApp {
             snapshot: None,
             scene: SceneView::default(),
             plot: PlotPanel::default(),
+            scientific: crate::scientific_view::ScientificView::new(),
+            solver: SolverConfig::default(),
             model_metadata: None,
             draft: BTreeMap::new(),
             template: None,
@@ -196,7 +202,8 @@ impl PhysicaApp {
                                     self.parameter_dirty = self.current_parameters().as_ref()
                                         != Some(&pending.submitted.parameters)
                                         || self.dt_s != pending.submitted.dt_s
-                                        || self.max_steps != pending.submitted.max_steps;
+                                        || self.max_steps != pending.submitted.max_steps
+                                        || self.solver != pending.submitted.solver;
                                     self.set_status(if self.parameter_dirty {
                                         "Submitted parameters applied; apply the newer draft to use it."
                                     } else {
@@ -289,10 +296,11 @@ impl PhysicaApp {
             );
             return;
         };
-        let queued = self.command(RuntimeCommand::SetConfiguration {
+        let queued = self.command(RuntimeCommand::SetSolverConfiguration {
             parameters: submitted.parameters.clone(),
             dt_s: submitted.dt_s,
             max_steps: submitted.max_steps,
+            solver: submitted.solver.clone(),
         });
         if let Some(id) = queued {
             self.pending_configuration = Some(PendingConfiguration {
@@ -309,13 +317,14 @@ impl PhysicaApp {
         let parameters = self.current_parameters()?;
         Some(PhysicaProject {
             format: "physica".into(),
-            schema_version: 1,
+            schema_version: physica_project::CURRENT_SCHEMA_VERSION,
             project_id: self.project_id.clone(),
             title: self.project_title.clone(),
             description: self.project_description.clone(),
             model_id: metadata.id.clone(),
             model_version: metadata.version,
             parameters,
+            solver: self.solver.clone(),
             dt_s: self.dt_s,
             max_steps: self.max_steps,
             data_provenance: DataProvenance::Simulated,
@@ -339,7 +348,9 @@ impl PhysicaApp {
             return;
         };
         let path = self.project_path.clone();
-        let filename = if self.is_oscillator() {
+        let filename = if self.is_mechanics() {
+            "mechanics.physica"
+        } else if self.is_oscillator() {
             "oscillator.physica"
         } else {
             "pendulum.physica"
@@ -371,7 +382,7 @@ impl PhysicaApp {
             };
             let models = catalog::supported_metadata().map_err(|error| error.to_string())?;
             let project = load_supported(&path, &models).map_err(|error| error.to_string())?;
-            Ok(FileCompletion::Opened(path, project))
+            Ok(FileCompletion::Opened(path, Box::new(project)))
         });
     }
 
@@ -384,12 +395,38 @@ impl PhysicaApp {
 
     fn accept_project(&mut self, project: PhysicaProject) {
         self.draft = draft_values(&project.parameters);
+        self.solver = project.solver;
         self.dt_s = project.dt_s;
         self.max_steps = project.max_steps;
         self.project_id = project.project_id;
         self.project_title = project.title;
         self.project_description = project.description;
         self.parameter_dirty = false;
+    }
+
+    fn is_mechanics(&self) -> bool {
+        self.model_metadata.as_ref().is_some_and(|model| {
+            physica_classical::MechanicsExperiment::ALL
+                .iter()
+                .any(|kind| kind.id() == model.id)
+        })
+    }
+
+    fn notes(&self, ui: &mut egui::Ui) {
+        if self.is_mechanics() {
+            if let Some(metadata) = &self.model_metadata {
+                ui.heading(&metadata.title);
+                ui.label(&metadata.description);
+                for assumption in &metadata.assumptions {
+                    ui.label(assumption);
+                }
+                for reference in &metadata.references {
+                    ui.hyperlink(reference);
+                }
+            }
+        } else {
+            education_panel::show(ui, self.is_oscillator());
+        }
     }
 
     fn is_oscillator(&self) -> bool {
@@ -405,16 +442,22 @@ impl PhysicaApp {
         project.validate(model.metadata())?;
         let model = model.with_parameters(project.parameters.clone())?;
         let metadata = Arc::new(model.metadata().clone());
-        let candidate = spawn_runtime(model, project.dt_s, project.max_steps)?;
+        let candidate = spawn_runtime_with_solver(
+            model,
+            project.dt_s,
+            project.max_steps,
+            project.solver.clone(),
+        )?;
         self.runtime = Some(candidate);
         self.snapshot = None;
         self.model_metadata = Some(metadata);
+        self.scientific = crate::scientific_view::ScientificView::new();
         self.scene = SceneView::for_model(&project.model_id);
         self.plot.clear_session(&project.model_id);
         Ok(())
     }
 
-    fn select_experiment(&mut self, experiment: Experiment) {
+    pub(crate) fn select_experiment(&mut self, experiment: Experiment) {
         if !self.require_idle() {
             return;
         }
@@ -440,10 +483,11 @@ impl PhysicaApp {
             metadata.id == project.model_id && metadata.version == project.model_version
         });
         if same_model {
-            let queued = self.command(RuntimeCommand::SetConfiguration {
+            let queued = self.command(RuntimeCommand::SetSolverConfiguration {
                 parameters: project.parameters.clone(),
                 dt_s: project.dt_s,
                 max_steps: project.max_steps,
+                solver: project.solver.clone(),
             });
             if let Some(request_id) = queued {
                 self.set_status(format!("Applying {} to the simulation…", path.display()));
@@ -577,7 +621,7 @@ impl PhysicaApp {
                     self.set_status(format!("Saved {} · simulated data", path.display()));
                 }
                 Ok(Ok(FileCompletion::Opened(path, project))) => {
-                    self.apply_opened_project(path, project);
+                    self.apply_opened_project(path, *project);
                 }
                 Ok(Ok(FileCompletion::CsvDestination(path))) => {
                     let (sender, receiver) = crossbeam_channel::bounded(1);
@@ -696,8 +740,50 @@ impl PhysicaApp {
                 }
             }
             theme::section_heading(ui, "Numerical method");
+            let model = self.model_metadata.as_ref().and_then(|metadata|
+                catalog::model_for(&metadata.id, metadata.version).ok())
+                .and_then(|model| self.current_parameters().and_then(|parameters|model.with_parameters(parameters).ok()));
+            egui::ComboBox::from_id_salt("solver-method")
+                .selected_text(self.solver.method.label()).show_ui(ui, |ui| {
+                    for method in SolverMethod::ALL {
+                        let supported=model.as_ref().is_some_and(|model|physica_runtime::solver_is_supported(&**model,method));
+                        ui.add_enabled_ui(supported, |ui| {
+                            self.parameter_dirty |= ui.selectable_value(&mut self.solver.method,method,method.label()).changed();
+                        });
+                    }
+                });
+            if self.solver.method == SolverMethod::AdaptiveRk45 {
+                for (label,value) in [("Relative tolerance",&mut self.solver.relative_tolerance),
+                    ("Absolute tolerance (SI)",&mut self.solver.absolute_tolerance)] {
+                    ui.horizontal(|ui|{ ui.label(label); self.parameter_dirty |= ui.add(egui::DragValue::new(value)
+                        .range(1e-300..=1.0).clamp_existing_to_range(false).speed(1e-9)
+                        .custom_formatter(|value, _| format!("{value:.3e}"))).changed(); });
+                }
+                ui.weak("Internal error-controlled steps; output interval stays uniform. Absolute tolerances use each component's SI unit.");
+                let mut per_component = self.solver.component_tolerances.is_some();
+                if ui.checkbox(&mut per_component, "Set tolerance for each state component").changed() {
+                    self.solver.component_tolerances = if per_component {
+                        self.model_metadata.as_ref().map(|metadata| vec![self.solver.absolute_tolerance; metadata.state.len()])
+                    } else {
+                        None
+                    };
+                    self.parameter_dirty = true;
+                }
+                if let (Some(metadata), Some(tolerances)) = (&self.model_metadata, &mut self.solver.component_tolerances) {
+                    for (component, tolerance) in metadata.state.iter().zip(tolerances) {
+                        ui.horizontal(|ui| {
+                            ui.label(&component.label);
+                            self.parameter_dirty |= ui.add(egui::DragValue::new(tolerance)
+                                .range(1e-300..=f64::MAX).clamp_existing_to_range(false).speed(1e-9)
+                                .custom_formatter(|value, _| format!("{value:.3e}"))).changed();
+                            ui.label(&component.unit);
+                        });
+                    }
+                }
+            }
+
             ui.horizontal(|ui| {
-                ui.label("Fixed step");
+                ui.label("Output interval");
                 if ui
                     .add(
                         egui::DragValue::new(&mut self.dt_s)
@@ -758,6 +844,16 @@ impl PhysicaApp {
         ui.monospace(format!("t = {time:.5} s"));
         ui.monospace(format!("state = {state}"));
         ui.monospace(format!("samples = {count}"));
+        if let Some(snapshot) = &self.snapshot {
+            let diag = &snapshot.solver_diagnostics;
+            ui.monospace(format!(
+                "last step: {} accepted / {} rejected",
+                diag.accepted_substeps, diag.rejected_substeps
+            ));
+            if let Some(error) = diag.scaled_local_error {
+                ui.monospace(format!("scaled local estimate = {error:.3e}"));
+            }
+        }
         let status_color = if self.status_is_error {
             theme::ERROR
         } else {
@@ -860,7 +956,13 @@ impl PhysicaApp {
         egui::Panel::bottom("analysis")
             .resizable(true)
             .default_size(330.0)
-            .show(ui, |ui| self.plot.ui(ui, self.snapshot.as_ref()));
+            .show(ui, |ui| {
+                if self.is_mechanics() {
+                    self.scientific.plot(ui, self.snapshot.as_ref());
+                } else {
+                    self.plot.ui(ui, self.snapshot.as_ref());
+                }
+            });
         egui::Panel::left("inspector")
             .resizable(true)
             .default_size(275.0)
@@ -872,20 +974,26 @@ impl PhysicaApp {
                 .resizable(true)
                 .default_size(285.0)
                 .show(ui, |ui| {
-                    egui::ScrollArea::vertical()
-                        .show(ui, |ui| education_panel::show(ui, self.is_oscillator()));
+                    egui::ScrollArea::vertical().show(ui, |ui| self.notes(ui));
                 });
         }
         if self.show_notes {
-            let oscillator = self.is_oscillator();
+            let mut notes_open = self.show_notes;
             egui::Window::new("Model notes")
-                .open(&mut self.show_notes)
+                .open(&mut notes_open)
                 .default_width(320.0)
-                .show(ui.ctx(), |ui| education_panel::show(ui, oscillator));
+                .show(ui.ctx(), |ui| self.notes(ui));
+            self.show_notes = notes_open;
         }
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(theme::BG).inner_margin(8.0))
-            .show(ui, |ui| self.scene.ui(ui, self.snapshot.as_ref()));
+            .show(ui, |ui| {
+                if self.is_mechanics() {
+                    self.scientific.scene(ui, self.snapshot.as_ref());
+                } else {
+                    self.scene.ui(ui, self.snapshot.as_ref());
+                }
+            });
     }
 }
 
@@ -898,6 +1006,24 @@ impl eframe::App for PhysicaApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn adaptive_tolerances_survive_an_inspector_frame() {
+        let (ctx, mut app) = ready_app();
+        app.solver = SolverConfig {
+            method: SolverMethod::AdaptiveRk45,
+            relative_tolerance: 0.7,
+            absolute_tolerance: 1e-15,
+            component_tolerances: None,
+        };
+        let expected = app.solver.clone();
+        ctx.run_ui(egui::RawInput::default(), |ui| app.inspector(ui))
+            .drop_without_applying_deltas();
+        assert_eq!(
+            app.solver, expected,
+            "painting must not clamp saved solver controls"
+        );
+    }
 
     fn ready_app() -> (egui::Context, PhysicaApp) {
         let ctx = egui::Context::default();
@@ -984,7 +1110,7 @@ mod tests {
         app.start_file_worker(FileAction::Open, "Loading test project…", move || {
             let models = catalog::supported_metadata().map_err(|error| error.to_string())?;
             let project = load_supported(&path, &models).map_err(|error| error.to_string())?;
-            Ok(FileCompletion::Opened(path, project))
+            Ok(FileCompletion::Opened(path, Box::new(project)))
         });
         finish_file_worker(app);
     }
@@ -1326,7 +1452,7 @@ mod tests {
         deliver_file_result(
             &mut app,
             FileAction::Open,
-            Ok(FileCompletion::Opened(path, project)),
+            Ok(FileCompletion::Opened(path, Box::new(project))),
         );
         assert!(!app.operation_pending());
         assert!(app.status_is_error);

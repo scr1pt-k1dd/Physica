@@ -4,6 +4,14 @@ All notable changes to Physica are recorded here.
 
 ## Unreleased
 
+## 0.2.0 — Classical mechanics preview
+
+- Added eight distinct simulated experiments: uniform-gravity projectile, linear/quadratic drag, sliding incline, Atwood machine, double pendulum, coupled oscillators and finite-compliance elastic contact.
+- Added semi-implicit Euler, velocity Verlet, synchronized leapfrog and adaptive Dormand–Prince RK5(4), with explicit model compatibility, SI component tolerances and local step diagnostics.
+- Added observed-data world views, trajectories, velocity/acceleration vectors, unit-bearing observable selection, x/y phase portraits and analytical overlays where available.
+- Added schema 2 solver persistence and explicit schema 1 migration to RK4. Enabled correctly rounded JSON float parsing after an exact save/reopen regression exposed a one-ULP change.
+- Added eight runnable mechanics projects, independent numerical/scientific review and complete worker/project/CSV workflow checks. This preview does not include the later universal sandbox or stable v1 scope.
+
 ## 0.1.0 — First preview
 
 - Added harmonic, damped and driven spring oscillators with seven typed SI parameters and twelve observables, independently reviewed analytical references and finite-horizon numerical checks.

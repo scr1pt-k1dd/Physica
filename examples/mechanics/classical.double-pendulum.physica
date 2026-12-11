@@ -1,0 +1,136 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.double-pendulum",
+  "title": "Double pendulum",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.double-pendulum",
+  "model_version": 1,
+  "parameters": {
+    "gravity": {
+      "value_si": 9.81,
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s^2"
+    },
+    "initial_angle_1": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_angle_2": {
+      "value_si": 0.4,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_angular_velocity_1": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_angular_velocity_2": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "length_1": {
+      "value_si": 1.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "length_2": {
+      "value_si": 1.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mass_1": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "mass_2": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

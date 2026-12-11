@@ -1,0 +1,136 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.coupled-oscillators",
+  "title": "Coupled spring oscillators",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.coupled-oscillators",
+  "model_version": 1,
+  "parameters": {
+    "initial_position_1": {
+      "value_si": 0.2,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_2": {
+      "value_si": -0.2,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_velocity_1": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_2": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "mass_1": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "mass_2": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "stiffness_coupling": {
+      "value_si": 2.0,
+      "dimension": [
+        0,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "N/m"
+    },
+    "stiffness_left": {
+      "value_si": 4.0,
+      "dimension": [
+        0,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "N/m"
+    },
+    "stiffness_right": {
+      "value_si": 4.0,
+      "dimension": [
+        0,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "N/m"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

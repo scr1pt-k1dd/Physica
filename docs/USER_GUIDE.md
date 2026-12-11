@@ -3,7 +3,7 @@
 Launch with `cargo run -p physica-ui --locked -j 2` or the built `physica-ui`
 binary. The current workbench opens a nonlinear simple pendulum released from
 rest. The experiment selector also offers harmonic, damped and driven spring
-oscillators. Selecting a template starts a fresh paused experiment; save or export
+oscillators and eight mechanics experiments. Selecting a template starts a fresh paused experiment; save or export
 the current run first if you need its results. All displayed and exported data are simulated.
 
 ## Run and inspect
@@ -89,3 +89,41 @@ The available scientific checks cover named cases and finite horizons. Compare
 results at successively smaller timesteps for a new parameter regime. Values
 that produce a numerical range error require rescaling or a different method;
 there is no claim of arbitrary-precision calculation or universal solver accuracy.
+
+## Classical mechanics and numerical methods (0.2)
+
+Choose projectile, drag, sliding incline, Atwood, double pendulum, coupled
+oscillators or elastic contact in the experiment library. Ready-to-open files
+are in `examples/mechanics/`. `physica-ui --experiment MODEL_ID` opens a template;
+`physica-ui --export-templates DIRECTORY` writes all built-in authored projects.
+Model IDs are listed by an invalid `--experiment` invocation.
+
+The generic world view reads Cartesian positions from simulated observations.
+Drag/scroll navigates the plot. Glyph radii are schematic. Velocity vectors
+multiply by the chosen scale in seconds; acceleration vectors multiply by its
+square. Select any observable to see its own SI axis, or choose an x/vx or y/vy
+phase portrait. Analytical overlays appear only for channels whose model
+publishes a compatible reference. Preview histories contain at most 2000
+received snapshots; full scientific samples remain available through CSV.
+
+Select a numerical method in the inspector and apply to start a fresh run.
+Verlet/leapfrog require explicitly declared velocity-independent acceleration;
+they are unavailable for drag, double pendulum and damped oscillators.
+Semi-implicit Euler has first-order accuracy; the Verlet/leapfrog maps are
+second order. Stability and accuracy depend on the parameters and step size.
+Adaptive RK5(4) controls a dimensionless local error estimate and reports
+accepted/rejected internal substeps for the last output interval. Output times
+remain on the authored uniform grid; no interpolation is used. Set relative
+and absolute tolerances, or a separate absolute SI tolerance for every state
+component. These controls do not promise a global error bound or solve stiffness.
+
+The projectile has no ground collision. The incline supports downhill kinetic
+sliding without stopping or stiction. Atwood has no travel stops. Contact is a
+finite-duration compliant Hooke force, without friction or an instantaneous
+rigid impact solver. NOTES and `docs/experiments/mechanics.md` document equations,
+units, sources and validity limits. These eight templates are distinct models;
+harmonic/damped/driven presets still count as one oscillator model.
+
+New saves use project schema 2 and retain the method/tolerances. Schema 1 files
+load with their original RK4 settings. CSV adds `solver_config_json` alongside
+solver ID/version. Saving remains an authored project, not a runtime checkpoint.

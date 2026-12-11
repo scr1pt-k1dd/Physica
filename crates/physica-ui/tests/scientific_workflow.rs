@@ -15,13 +15,14 @@ fn saved_project_replays_all_observations_and_exports_full_worker_recording() {
     .expect("model");
     let project = PhysicaProject {
         format: "physica".into(),
-        schema_version: 1,
+        schema_version: physica_project::CURRENT_SCHEMA_VERSION,
         project_id: "replay-reference".into(),
         title: "Simulated pendulum replay".into(),
         description: "Fixed finite horizon".into(),
         model_id: model.metadata().id.clone(),
         model_version: model.metadata().version,
         parameters: model.parameters().clone(),
+        solver: Default::default(),
         dt_s: 0.005,
         max_steps: Some(100),
         data_provenance: DataProvenance::Simulated,

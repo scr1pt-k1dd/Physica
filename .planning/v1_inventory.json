@@ -34,8 +34,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "q_ddot=(0,-g); parabolic analytic trajectory",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "linear-drag",
@@ -44,8 +47,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "m*v_dot=m*g-b*v; exponential terminal velocity",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "quadratic-drag",
@@ -54,8 +60,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "m*v_dot=m*g-c*|v|*v; tanh vertical reference",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "inclined-plane",
@@ -64,8 +73,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "a=g*(sin(alpha)-mu*cos(alpha)); downhill domain",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "atwood",
@@ -74,8 +86,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "a=(m2-m1)*g/(m1+m2); tension and energy",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "double-pendulum",
@@ -84,8 +99,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "Coupled nonlinear Lagrange equations; finite-time refinement",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "coupled-oscillators",
@@ -94,8 +112,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "Two coupled equations, independent normal modes",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "elastic-collision",
@@ -104,8 +125,11 @@
       "milestone": "0.2",
       "task": "V1-MECH-02",
       "mathematics": "Repulsive overlap Hooke force; momentum and separation energy",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v02-integration.md",
+        ".planning/reports/v1-scientific-review.md"
+      ]
     },
     {
       "id": "rolling-body",
