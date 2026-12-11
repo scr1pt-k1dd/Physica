@@ -391,7 +391,7 @@
       "deliverables": ["Optimized native package and SHA-256 checksums", "Versioned release notes", "Public GitHub repository and prerelease"],
       "acceptance_criteria": ["Reviewed source and existing tests remain unchanged", "Optimized Linux ARM64 executable launches on the tested native host", "Extracted package includes examples, guides and dependency notices", "GitHub repository, prerelease and uploaded artifact hashes are verified"],
       "verification_commands": ["cargo build -p physica-ui --release --locked -j 2", "python3 scripts/package_release.py --help", "Native optimized-binary smoke test", "gh release view v0.1.0 --repo jxzrx/Physica", "Download both release assets and verify SHA-256 against local files and SHA256SUMS"],
-      "risks": ["GitHub hosted CI cannot start while the account is locked for a billing issue", "Local ARM64/glibc artifact does not establish other-platform support", "Broader stable-release gates remain separate"]
+      "risks": ["GitHub hosted CI cannot start while the repository owner account is locked for a billing issue", "New-account continuation cannot verify API access while GitHub DNS/network access fails; see .planning/reports/github-account-recovery.md", "Former temporary package files are absent; recover the original published assets and verify their recorded hashes", "Local ARM64/glibc artifact does not establish other-platform support", "Broader stable-release gates remain separate"]
     },
     {
       "id": "RELEASE-01",

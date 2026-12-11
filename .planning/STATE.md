@@ -6,6 +6,8 @@
 
 ## Environment
 
+**Latest account/session recovery (2026-12-11):** the completed device-login log records `scr1pt-k1dd`, which the CLI reports as active. Current GitHub API requests fail at DNS resolution, so access/scopes/permissions cannot be verified and no remote changes were made. The old temporary release worktree and package archive are absent. Source checkpoint `3ef63e6` is restored at `/home/convulsive/Documents/Physica-release` on `resume/github-account`; the retained optimized binary matches its recorded SHA-256. The original README edit is unchanged. This supersedes the temporary paths and local package availability above. See [account recovery](reports/github-account-recovery.md).
+
 - Linux aarch64, 6 CPUs, 5.8 GiB RAM, about 45 GiB free at session start; Wayland + X11. Vulkan and GTK4 pkg-config entries exist.
 - No passwordless sudo; do not expect to install host packages through pacman in an unattended run.
 - `/home/convulsive/Documents/Default Project` started empty, with no pre-existing user source to preserve.
@@ -39,7 +41,7 @@ See `docs/ARCHITECTURE.md`, `docs/PHYSICS_CONVENTIONS.md`, `docs/NUMERICAL_METHO
 
 1. OSC-MODEL-01 is verified; OSC-SCENARIO-01 is completed and merged, with all post-merge checks passing. No agent task, review or scenario acceptance check remains pending. Detailed evidence is in `.planning/reports/oscillator-integration-gate.md` and `oscillator-native-acceptance.md`.
 2. The next scenario needs its own accepted contract/task before implementation. Remaining mechanics/editor work is still planned; do not infer completion of Wave 3 from oscillator acceptance. Keep Cargo builds serialized.
-3. GH-RELEASE-01 is complete. GitHub CI run 48808443435 could not start because of an account billing lock; rerun the existing workflow after the account issue is resolved. Other native platforms and broader stable-release gates remain unverified.
+3. GH-RELEASE-01 is complete for `jxzrx/Physica`. New-account continuation is blocked by current GitHub network/DNS access; verify `scr1pt-k1dd` through the API when reachable. Signing in does not change repository ownership or its owner's recorded billing lock. GitHub CI run 48808443435 executed no steps. Other native platforms and broader stable-release gates remain unverified.
 4. Cooling is a separate proposed contract; avoid starting multiple unfinished scenarios.
 
 ## Recovery checkpoint
