@@ -309,6 +309,20 @@ parameter-wide accuracy or platform guarantee. Independent data acceptance
 passes with no missing samples or metadata mismatch. UI actions, camera
 interactions and actual native readback remain root's executed acceptance.
 
+## Final parameter-presentation follow-up
+
+Root found during native gravity acceptance that the generic fixed-decimal
+parameter control displayed the nonzero gravitational constant as `0.00`.
+The follow-up changes only display formatting and drag scale in
+`parameter_control`: nonzero |value|<1e-3 or >=1e6 uses Rust's shortest
+round-tripping exponential spelling; other values use shortest ordinary spelling.
+The prior no-paint-clamping setting remains. Independent source audit, including
+the installed egui DragValue passive-render path, confirms painting does not
+rewrite the parameter value. Relative drag speed is .01*|value|, with the prior
+.01 zero fallback; actual edits still use existing model validation. This closes
+the scientific display finding at source level. The app hash below is refreshed;
+root is repeating required final execution/native checks for the updated binary.
+
 ## Source identities
 
 Current freeze-review SHA-256 snapshot. This manifest identifies exact reviewed
@@ -329,7 +343,7 @@ d6cc923901de4917ef69180fa6e077ef4da1454dfd79cc0640cb2f58382df721  crates/physica
 3c33c1f3b2f010e1965d8991231f46312221a35ba655bcdfba403d4a9df176e8  crates/physica-project/src/export.rs
 01c5aa1af1577a481717297981e7b53c3dc7fc77d9a3d3e6f443c3ba44c44df6  crates/physica-project/src/si_unit.rs
 4e25e4ec5b32665851478fcb48b36ec129ced4b59451503fb212a503e911fe19  crates/physica-project/src/lib.rs
-be80c303f4f92e80f6ab236015f80ad4d58cb4210f1d0a30496cd1523710f3ad  crates/physica-ui/src/app.rs
+cc784c5a3295469abd8d49ac7a26fc3ff7bab152d9289239d3a0d2f6b91c2890  crates/physica-ui/src/app.rs
 b1863b08a9641d4fcc774a602ff45d80454ed5ba86e8107d397ad569cccb5776  crates/physica-ui/src/catalog.rs
 011b1e772fba3c0b2c166d7afbcbec468bfee832f0b8c2d31c05cad457c8dd26  crates/physica-ui/src/main.rs
 9ed1727e0aab20c87292d0e23aedc24b4e8380b920b6c201c920e29f8e83f117  crates/physica-ui/src/scientific_view.rs

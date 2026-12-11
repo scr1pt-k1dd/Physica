@@ -7,6 +7,7 @@ mod sandbox;
 mod scene_run_view;
 mod scene_view;
 mod scientific_view;
+mod spatial_view;
 mod theme;
 
 fn main() -> eframe::Result<()> {

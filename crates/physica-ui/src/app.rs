@@ -2,7 +2,7 @@ use std::{collections::BTreeMap, path::PathBuf, sync::Arc, time::Duration};
 
 use eframe::egui;
 use physica_core::{DataProvenance, ModelMetadata, ParameterSet, SolverConfig, SolverMethod};
-use physica_project::{PhysicaProject, load_supported, save_atomic, save_observations_csv};
+use physica_project::{PhysicaProject, load_supported, save_atomic, save_observations_csv_compact};
 use physica_runtime::{
     RunState, RuntimeCommand, RuntimeEvent, SimulationSnapshot, spawn_runtime_with_solver,
 };
@@ -417,6 +417,15 @@ impl PhysicaApp {
             physica_classical::MechanicsExperiment::ALL
                 .iter()
                 .any(|kind| kind.id() == model.id)
+                || physica_classical::GravityExperiment::ALL
+                    .iter()
+                    .any(|kind| kind.id() == model.id)
+                || physica_classical::RotationExperiment::ALL
+                    .iter()
+                    .any(|kind| kind.id() == model.id)
+                || physica_classical::FrameExperiment::ALL
+                    .iter()
+                    .any(|kind| kind.id() == model.id)
         })
     }
 
@@ -532,6 +541,7 @@ impl PhysicaApp {
         ui.horizontal_wrapped(|ui| {
             if ui
                 .add_enabled(!self.operation_pending(), egui::Button::new("CSV"))
+                .on_hover_text("Full simulated recording; run-wide parameter/solver JSON is stored in the first data row (declared by column names).")
                 .clicked()
             {
                 self.export_csv();
@@ -676,7 +686,7 @@ impl PhysicaApp {
                         FileAction::Csv,
                         "Writing all retained simulated observations…",
                         move || {
-                            save_observations_csv(
+                            save_observations_csv_compact(
                                 &path,
                                 &run.metadata,
                                 &run.parameters,
@@ -885,12 +895,24 @@ fn parameter_control(
 ) -> bool {
     ui.horizontal(|ui| {
         ui.label(label).on_hover_text(description);
+        let speed = if *value == 0.0 {
+            0.01
+        } else {
+            value.abs() * 0.01
+        };
         let changed = ui
             .add(
                 egui::DragValue::new(value)
                     .range(range)
                     .clamp_existing_to_range(false)
-                    .speed(0.01),
+                    .speed(speed)
+                    .custom_formatter(|value, _| {
+                        if value != 0.0 && (value.abs() < 1e-3 || value.abs() >= 1e6) {
+                            format!("{value:e}")
+                        } else {
+                            value.to_string()
+                        }
+                    }),
             )
             .changed();
         ui.colored_label(theme::MUTED, unit);

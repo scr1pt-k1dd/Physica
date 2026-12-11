@@ -1,0 +1,136 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.euler-top",
+  "title": "Torque-free asymmetric Euler top",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.euler-top",
+  "model_version": 1,
+  "parameters": {
+    "inertia_1": {
+      "value_si": 0.3,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "inertia_2": {
+      "value_si": 0.2,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "inertia_3": {
+      "value_si": 0.1,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "initial_omega_1": {
+      "value_si": 0.1,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_omega_2": {
+      "value_si": 0.2,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_omega_3": {
+      "value_si": 3.0,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_pitch": {
+      "value_si": 0.4,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_roll": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_yaw": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

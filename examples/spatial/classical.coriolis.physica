@@ -1,0 +1,97 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.coriolis",
+  "title": "Motion on a rotating platform",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.coriolis",
+  "model_version": 1,
+  "parameters": {
+    "initial_velocity_x": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_x": {
+      "value_si": 1.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mass": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "rotation_rate": {
+      "value_si": 0.5,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.005,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

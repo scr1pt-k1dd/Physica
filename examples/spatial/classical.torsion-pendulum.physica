@@ -1,0 +1,84 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.torsion-pendulum",
+  "title": "Torsion pendulum",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.torsion-pendulum",
+  "model_version": 1,
+  "parameters": {
+    "inertia": {
+      "value_si": 0.1,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "initial_coordinate": {
+      "value_si": 0.5,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_velocity": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "marker_radius": {
+      "value_si": 0.3,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "torsion_constant": {
+      "value_si": 0.4,
+      "dimension": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "N*m/rad"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.005,
+  "max_steps": 2000,
+  "data_provenance": "simulated"
+}

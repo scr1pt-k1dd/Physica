@@ -1,0 +1,123 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.rolling-body",
+  "title": "Rigid body rolling without slip",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.rolling-body",
+  "model_version": 1,
+  "parameters": {
+    "gravity": {
+      "value_si": 9.81,
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s^2"
+    },
+    "incline_angle": {
+      "value_si": 0.3,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "inertia_ratio": {
+      "value_si": 0.5,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "1"
+    },
+    "initial_coordinate": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_velocity": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "mass": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "radius": {
+      "value_si": 0.2,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "static_friction": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "1"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 1500,
+  "data_provenance": "simulated"
+}

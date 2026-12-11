@@ -1,0 +1,240 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.three-body-gravity",
+  "title": "Newtonian three-body gravity",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.three-body-gravity",
+  "model_version": 1,
+  "parameters": {
+    "gravitational_constant": {
+      "value_si": 6.6743e-11,
+      "dimension": [
+        3,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m^3/(kg*s^2)"
+    },
+    "initial_position_1_x": {
+      "value_si": 5.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_1_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_2_x": {
+      "value_si": -2.5,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_2_y": {
+      "value_si": 4.330127018922194,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_3_x": {
+      "value_si": -2.5,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_position_3_y": {
+      "value_si": -4.330127018922194,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_velocity_1_x": {
+      "value_si": -0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_1_y": {
+      "value_si": 0.8778848331817013,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_2_x": {
+      "value_si": -0.7602705671324175,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_2_y": {
+      "value_si": -0.43894241659085065,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_3_x": {
+      "value_si": 0.7602705671324175,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_3_y": {
+      "value_si": -0.43894241659085065,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "mass_1": {
+      "value_si": 100000000000.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "mass_2": {
+      "value_si": 100000000000.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "mass_3": {
+      "value_si": 100000000000.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "minimum_separation": {
+      "value_si": 0.1,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.01,
+  "max_steps": 4000,
+  "data_provenance": "simulated"
+}

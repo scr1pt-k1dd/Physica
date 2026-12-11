@@ -4,6 +4,14 @@ All notable changes to Physica are recorded here.
 
 ## Unreleased
 
+## 0.4.0 — Spatial mechanics preview
+
+- Added rolling and torsion experiments, torque-free and heavy rigid-body tops, rotating-platform motion and a bounded linear Foucault model, with SI observations and documented approximation limits.
+- Added Newtonian two-body, hyperbolic scattering, planar three-body and restricted rotating three-body experiments, exact/reference channels and singular-configuration guards.
+- Added an observation-only CPU perspective view with orbit/pan/zoom/picking, trails, SI vectors, principal axes and world inertia tensors; retained the independent 2D/headless path.
+- Added compact full-recording CSV with declared first-row metadata inheritance, dimensional SI validation, bounded solver metadata and rejection of empty observation samples.
+- Added independent analytical/high-precision fixtures and full-horizon project/worker/CSV workflow checks. Native/release evidence is recorded in the milestone report.
+
 ## 0.3.0 — Planar sandbox preview
 
 - Added bounded points/disks, springs/rods/threads/hinges and constant external forces with explicit SI authoring metadata and strict schema-3 migration.

@@ -34,7 +34,7 @@ and the 256 MiB limit. Legacy repeated-metadata API remains available. Heavy-top
 output .002 s ×5000 retains the full ten-second horizon within 64 MiB; independent
 reference/refinement supports only the declared finite-time budgets.
 
-## Native acceptance in progress
+## Native acceptance completed
 
 Optimized v0.4.0 on Arch Linux ARM64/Hyprland, 1488 logical pixels. Heavy top ran
 all 5000 steps to 10 s; orbit, right-pan and zoom change display only. System save
@@ -46,11 +46,23 @@ body-rate error 1.0337640245e-6 rad/s, norm drift 2.6907817086e-9. See
 v04-native-heavy-audit.json for hashes and full scope. Raw CSV remains /tmp;
 small authored examples and captures are retained under evidence/v04.
 
-Native rolling, torsion and torque-free top run/pause, 2D and 3D displays were
-captured and reviewed. Gravity/frame display batches, picking/refit, final project
-readback and package/native smoke remain in progress. No release is published
-until those checks complete. Inventory stays at 10 accepted experiments/zero labs
-until native acceptance is closed. v0.3.0 remains immutable at 25bddfe.
+All ten models passed native run/pause and observed plots, with 2D and perspective
+captures for each applicable model. Final gravity/frame batches were repeated
+with explicit window focus after unusable earlier captures; only release-*
+captures establish final acceptance. Kepler G is displayed as nonzero scientific
+notation after the reviewed formatting fix. Body selection, Fit 3D and camera
+navigation passed. Edited Kepler mass m1=1.09e11 kg was applied, run, saved and
+reopened through system dialogs; resaving is byte-identical to the pre-open file.
+Both hashes: dc106f878f7bb74bcee5891052e8b7949e0dd73b4db7c25b9874cc53c57feef2.
+Small native authored files and release captures are retained in evidence/v04;
+acceptance.json records exact identities. Earlier heavy-top-*/pre-fix captures
+are historical development evidence only. All 35 freeze-review hashes match.
+
+Accepted inventory is 19 distinct experiments, zero labs. Nine new identities
+are accepted. The delivered scattering experiment remains review-only for
+counting, since its inverse-square ODE overlaps the Kepler model. Native/science
+acceptance of that shipped model remains valid. v0.3.0 stays immutable at 25bddfe.
+Final UI/version integration and package publication are the remaining 0.4 gate.
 
 Model/frame integration committed as e8b907a; post-integration classical tests
 pass and source is pushed. Compact CSV/SI parser integration now joins that

@@ -1,0 +1,136 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.foucault",
+  "title": "Foucault pendulum",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.foucault",
+  "model_version": 1,
+  "parameters": {
+    "earth_rotation_rate": {
+      "value_si": 0.00007292115,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "gravity": {
+      "value_si": 9.81,
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s^2"
+    },
+    "initial_velocity_x": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_x": {
+      "value_si": 0.3,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "latitude": {
+      "value_si": 0.7853981633974483,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "length": {
+      "value_si": 10.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mass": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.02,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

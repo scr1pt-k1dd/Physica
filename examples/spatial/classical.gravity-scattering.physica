@@ -1,0 +1,123 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.gravity-scattering",
+  "title": "Hyperbolic gravitational scattering",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.gravity-scattering",
+  "model_version": 1,
+  "parameters": {
+    "gravitational_constant": {
+      "value_si": 6.6743e-11,
+      "dimension": [
+        3,
+        -1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m^3/(kg*s^2)"
+    },
+    "initial_velocity_x": {
+      "value_si": 1.5,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_velocity_y": {
+      "value_si": 0.0,
+      "dimension": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s"
+    },
+    "initial_x": {
+      "value_si": -12.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "initial_y": {
+      "value_si": 3.0,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mass_1": {
+      "value_si": 100000000000.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "mass_2": {
+      "value_si": 10000000000.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    },
+    "minimum_separation": {
+      "value_si": 0.1,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.005,
+  "max_steps": 6000,
+  "data_provenance": "simulated"
+}

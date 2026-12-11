@@ -133,3 +133,25 @@ solver ID/version. Saving remains an authored project, not a runtime checkpoint.
 Choose SCENE EDITOR / Ctrl+E, then Open scene for `examples/scenes/*.physica`.
 See [the sandbox guide](SANDBOX.md) for authoring, separate activation, SI
 measurements, numerical limits and state/continuous CSV semantics.
+
+## Spatial experiments and recording CSV
+
+Rotation, rotating-frame and gravity experiments are available from the catalogue.
+Model notes state equations, frame, units and limits. Use the 2D/3D perspective
+selector above the view. 3D needs explicit x/y/z observation channels; older
+planar-only models retain their 2D view. Drag to orbit, right-drag to pan, scroll
+to zoom and Fit 3D to fit received tracks. Click a body to inspect its observed
+position. Principal body axes e1/e2/e3 and world x/y/z are distinct; glyph lengths
+are display scales. Principal moments and the symmetric world inertia tensor
+come from the model in kg·m². Camera changes never modify simulation state.
+Velocity, acceleration and force arrows use the displayed s, s² and m/N scales.
+All values and tracks are simulated; trails show bounded received previews.
+
+Experiment CSV exports every accepted recording sample. The compact long-form
+header uses `parameters_json_first_row` and `solver_config_json_first_row`: these
+run-wide JSON values are present on the first data row and inherited by all
+subsequent rows with empty cells. Import them once before analysing other rows.
+Time, variable, value, unit, dimension, provenance and model/solver identity stay
+on every data row. The legacy repeated-JSON `observations_csv` API remains for
+clients requiring independently copied rows, within its original size limit.
+The scene editor's CSV remains its separately documented authored-scene format.

@@ -2,6 +2,14 @@
 
 Integration owner: Agent 00. Canonical remote: `origin` -> `scr1pt-k1dd/Physica`; historical remote: `old-origin`. Main integration branch: `integrate/v1-road`. Preserve the original Default Project checkout and its README edit.
 
+## Current checkpoint — 2026-12-11
+
+0.3 published; 0.4 local science/workspace/native acceptance complete. Distinct
+inventory 19/40, labs 0/10, scattering count remains under review. Immediate step:
+commit final 0.4 UI/docs/version, run post-integration gates, package exact commit,
+publish and verify fresh downloads. Next implement approved shared 0.5 hooks and
+integrate preserved wave/field sources with separate reviewer. See CONTINUATION_PLAN.md.
+
 ## Execution order and owners
 
 | Milestone | Deliverables and task groups | Gate |

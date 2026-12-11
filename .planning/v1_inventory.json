@@ -138,8 +138,11 @@
       "milestone": "0.4",
       "task": "V1-ROT-04",
       "mathematics": "a=g*sin(alpha)/(1+I/(m*r*r)); no-slip constraint",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "torsion-pendulum",
@@ -148,8 +151,11 @@
       "milestone": "0.4",
       "task": "V1-ROT-04",
       "mathematics": "I*theta_ddot=-kappa*theta",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "euler-top",
@@ -158,8 +164,11 @@
       "milestone": "0.4",
       "task": "V1-ROT-04",
       "mathematics": "Euler body-frame angular momentum and quaternion attitude",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "heavy-top",
@@ -168,8 +177,11 @@
       "milestone": "0.4",
       "task": "V1-ROT-04",
       "mathematics": "Gravity torque about fixed pivot; precession and nutation",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "coriolis",
@@ -178,8 +190,11 @@
       "milestone": "0.4",
       "task": "V1-FRAME-04",
       "mathematics": "Coriolis and centrifugal fictitious forces",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "foucault",
@@ -188,8 +203,11 @@
       "milestone": "0.4",
       "task": "V1-FRAME-04",
       "mathematics": "Local linear pendulum with latitude-dependent Coriolis coupling",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "kepler",
@@ -198,8 +216,11 @@
       "milestone": "0.4",
       "task": "V1-GRAV-04",
       "mathematics": "Relative inverse-square gravity; orbital elements and Kepler period",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "three-body",
@@ -208,8 +229,11 @@
       "milestone": "0.4",
       "task": "V1-GRAV-04",
       "mathematics": "Pairwise reciprocal forces; barycenter and energy",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "gravity-scattering",
@@ -218,8 +242,12 @@
       "milestone": "0.4",
       "task": "V1-GRAV-04",
       "mathematics": "Unbound orbit and asymptotic deflection experiment",
-      "status": "planned",
-      "evidence": []
+      "status": "review",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ],
+      "acceptance_note": "Delivered and scientifically/native checked, but excluded from distinct experiment count pending independent mathematical-identity review against Kepler ODE."
     },
     {
       "id": "restricted-three-body",
@@ -228,8 +256,11 @@
       "milestone": "0.4",
       "task": "V1-GRAV-04",
       "mathematics": "Synodic frame and Jacobi integral; Lagrange points",
-      "status": "planned",
-      "evidence": []
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/v04-integration.md",
+        ".planning/reports/v04-scientific-review.md"
+      ]
     },
     {
       "id": "string-wave",

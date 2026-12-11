@@ -1,0 +1,175 @@
+{
+  "format": "physica",
+  "schema_version": 2,
+  "project_id": "classical.heavy-top",
+  "title": "Heavy top about a fixed pivot",
+  "description": "Built-in experiment · simulated data",
+  "model_id": "classical.heavy-top",
+  "model_version": 1,
+  "parameters": {
+    "gravity": {
+      "value_si": 9.81,
+      "dimension": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m/s^2"
+    },
+    "inertia_1": {
+      "value_si": 0.3,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "inertia_2": {
+      "value_si": 0.3,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "inertia_3": {
+      "value_si": 0.1,
+      "dimension": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg*m^2"
+    },
+    "initial_omega_1": {
+      "value_si": 0.1,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_omega_2": {
+      "value_si": 0.2,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_omega_3": {
+      "value_si": 20.0,
+      "dimension": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad/s"
+    },
+    "initial_pitch": {
+      "value_si": 0.4,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_roll": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "initial_yaw": {
+      "value_si": 0.0,
+      "dimension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "rad"
+    },
+    "length": {
+      "value_si": 0.4,
+      "dimension": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mass": {
+      "value_si": 1.0,
+      "dimension": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unit": "kg"
+    }
+  },
+  "solver": {
+    "method": "rk4",
+    "relative_tolerance": 1e-7,
+    "absolute_tolerance": 1e-9
+  },
+  "dt_s": 0.002,
+  "max_steps": 5000,
+  "data_provenance": "simulated"
+}

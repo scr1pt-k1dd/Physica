@@ -10,12 +10,14 @@ const HISTORY_LIMIT: usize = 2000;
 
 #[derive(Default)]
 pub struct ScientificView {
+    spatial: crate::spatial_view::SpatialView,
+    use_spatial: bool,
     model: String,
     generation: Option<u64>,
     revision: Option<u64>,
     histories: BTreeMap<String, Channel>,
-    tracks: [VecDeque<[f64; 2]>; 2],
-    track_times: [Option<f64>; 2],
+    tracks: [VecDeque<[f64; 2]>; 3],
+    track_times: [Option<f64>; 3],
     selected: String,
     phase: bool,
     phase_y: bool,
@@ -45,9 +47,16 @@ impl ScientificView {
     pub fn ingest(&mut self, snapshot: &SimulationSnapshot) {
         if self.model != snapshot.model_metadata.id || self.generation != Some(snapshot.generation)
         {
+            self.use_spatial = matches!(
+                snapshot.model_metadata.id.as_str(),
+                "classical.euler-top"
+                    | "classical.heavy-top"
+                    | "classical.rolling-body"
+                    | "classical.torsion-pendulum"
+            );
             self.histories.clear();
             self.tracks.iter_mut().for_each(VecDeque::clear);
-            self.track_times = [None; 2];
+            self.track_times = [None; 3];
             self.sample_time = None;
             self.selected.clear();
             self.revision = None;
@@ -93,7 +102,7 @@ impl ScientificView {
                 channel.points.pop_front();
             }
         }
-        for (index, prefix) in ["position", "position2"].iter().enumerate() {
+        for (index, prefix) in ["position", "position2", "position3"].iter().enumerate() {
             if let (Some(x), Some(y)) = (
                 self.latest(&format!("{prefix}_x")),
                 self.latest(&format!("{prefix}_y")),
@@ -138,6 +147,14 @@ impl ScientificView {
             return None;
         }
         Some(point[1])
+    }
+
+    fn planar_vector(&self, index: usize, prefix: &str) -> Option<[f64; 2]> {
+        let suffix = body_suffix(index);
+        Some([
+            self.latest(&format!("{prefix}{suffix}_x"))?,
+            self.latest(&format!("{prefix}{suffix}_y"))?,
+        ])
     }
 
     fn phase_points(&self) -> Option<Vec<[f64; 2]>> {
@@ -249,6 +266,26 @@ impl ScientificView {
             self.ingest(snapshot);
         }
         ui.horizontal_wrapped(|ui| {
+            ui.selectable_value(&mut self.use_spatial, false, "2D");
+            let spatial_available = snapshot
+                .and_then(|s| s.latest_sample.as_deref())
+                .is_some_and(|sample| {
+                    sample.values.iter().any(|v| {
+                        v.id == "position_z"
+                            && v.dimension == Dimension::LENGTH
+                            && v.unit == "m"
+                            && v.value_si.is_finite()
+                    })
+                });
+            ui.add_enabled_ui(spatial_available, |ui| {
+                ui.selectable_value(&mut self.use_spatial, true, "3D perspective");
+            });
+        });
+        if self.use_spatial {
+            self.spatial.show(ui, snapshot);
+            return;
+        }
+        ui.horizontal_wrapped(|ui| {
             ui.strong("WORLD · m");
             ui.checkbox(&mut self.vectors, "Velocity / acceleration vectors");
             ui.label("Vector scale");
@@ -277,7 +314,6 @@ impl ScientificView {
                                 .radius(7.0),
                         );
                         if self.vectors && self.track_times[index] == self.sample_time {
-                            let suffix = if index == 0 { "" } else { "2" };
                             for (prefix, scale, color) in [
                                 ("velocity", self.vector_seconds, crate::theme::ACCENT),
                                 (
@@ -286,10 +322,7 @@ impl ScientificView {
                                     crate::theme::WARNING,
                                 ),
                             ] {
-                                if let (Some(x), Some(y)) = (
-                                    self.latest(&format!("{prefix}{suffix}_x")),
-                                    self.latest(&format!("{prefix}{suffix}_y")),
-                                ) {
+                                if let Some([x, y]) = self.planar_vector(index, prefix) {
                                     let end = [position[0] + scale * x, position[1] + scale * y];
                                     if end.iter().all(|x| x.is_finite()) {
                                         plot.line(
@@ -328,12 +361,50 @@ impl ScientificView {
     }
 }
 
+fn body_suffix(index: usize) -> String {
+    if index == 0 {
+        String::new()
+    } else {
+        (index + 1).to_string()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use physica_classical::{MechanicsExperiment, MechanicsModel};
     use physica_runtime::SimulationSession;
     use std::sync::Arc;
+
+    #[test]
+    fn third_body_vectors_use_the_third_observation_channels() {
+        let model =
+            physica_classical::GravityModel::new(physica_classical::GravityExperiment::ThreeBody)
+                .expect("model");
+        let session = SimulationSession::new(Box::new(model), 0.01, Some(1)).expect("session");
+        let snapshot = session.snapshot();
+        let mut view = ScientificView::new();
+        view.ingest(&snapshot);
+        let sample = snapshot.latest_sample.as_deref().expect("sample");
+        let observed = |id: &str| {
+            sample
+                .values
+                .iter()
+                .find(|o| o.id == id)
+                .expect("channel")
+                .value_si
+        };
+        let velocity = view.planar_vector(2, "velocity").expect("body3 vector");
+        assert_eq!(velocity, [observed("velocity3_x"), observed("velocity3_y")]);
+        assert_ne!(
+            velocity,
+            view.planar_vector(1, "velocity").expect("body2 vector")
+        );
+        assert_eq!(
+            view.tracks[2].back().copied(),
+            Some([observed("position3_x"), observed("position3_y")])
+        );
+    }
 
     #[test]
     fn phase_pairs_only_shared_times_with_canonical_dimensions_and_units() {

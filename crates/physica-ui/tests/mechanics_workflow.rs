@@ -5,7 +5,7 @@ mod catalog;
 use std::{path::PathBuf, time::Duration};
 
 use physica_core::{DataProvenance, SolverMethod};
-use physica_project::{load_supported, observations_csv, save_atomic};
+use physica_project::{load_supported, observations_csv_compact, save_atomic};
 use physica_runtime::{RuntimeCommand, RuntimeEvent, spawn_runtime_with_solver};
 
 struct TestDirectory(PathBuf);
@@ -18,23 +18,48 @@ impl Drop for TestDirectory {
 }
 
 #[test]
-fn every_mechanics_template_edits_round_trips_and_exports_its_complete_worker_recording() {
+fn every_extended_template_edits_round_trips_and_exports_its_complete_worker_recording() {
     let directory = TestDirectory(
         std::env::temp_dir().join(format!("physica-mechanics-workflow-{}", std::process::id())),
     );
     std::fs::create_dir(&directory.0).expect("unique fixture directory");
     let supported = catalog::supported_metadata().expect("metadata");
     for experiment in catalog::Experiment::ALL {
-        let catalog::Experiment::Mechanics(_) = experiment else {
+        if matches!(
+            experiment,
+            catalog::Experiment::Pendulum
+                | catalog::Experiment::Harmonic
+                | catalog::Experiment::Damped
+                | catalog::Experiment::Driven
+        ) {
             continue;
         };
         let mut project = experiment.project().expect("template");
+        if matches!(
+            experiment,
+            catalog::Experiment::Rotation(_)
+                | catalog::Experiment::Gravity(_)
+                | catalog::Experiment::Frame(_)
+        ) {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../examples/spatial")
+                .join(format!("{}.physica", experiment.id()));
+            let shipped = load_supported(&path, &supported).expect("shipped spatial project");
+            assert_eq!(shipped, project, "shipped template drift");
+            project = shipped;
+        }
         assert_eq!(project.project_id, experiment.id());
         let model = catalog::model_for(&project.model_id, project.model_version).expect("model");
-        let parameter = if project.parameters.get("gravity").is_some() {
+        let parameter = if project.parameters.get("mass").is_some() {
+            "mass"
+        } else if project.parameters.get("gravity").is_some() {
             "gravity"
-        } else {
+        } else if project.parameters.get("mass_1").is_some() {
             "mass_1"
+        } else if project.parameters.get("inertia").is_some() {
+            "inertia"
+        } else {
+            "initial_omega_3"
         };
         let edited = project
             .parameters
@@ -56,15 +81,20 @@ fn every_mechanics_template_edits_round_trips_and_exports_its_complete_worker_re
             spawn_runtime_with_solver(model, loaded.dt_s, loaded.max_steps, loaded.solver.clone())
                 .expect("worker");
         let steps = loaded.max_steps.expect("bounded built-in run");
-        for _ in 0..steps {
+        for index in 0..steps {
             let id = worker
                 .try_command(RuntimeCommand::StepOnce)
                 .expect("queue step");
+            let event = worker
+                .events()
+                .recv_timeout(Duration::from_secs(2))
+                .expect("ack");
             assert!(
-                matches!(worker.events().recv_timeout(Duration::from_secs(2)).expect("ack"),
-                RuntimeEvent::CommandFinished { request_id, result: Ok(()) } if request_id == id),
-                "{} step failed",
-                experiment.title()
+                matches!(&event,RuntimeEvent::CommandFinished {request_id,result:Ok(())} if *request_id==id),
+                "{} step {} failed: {:?}",
+                experiment.title(),
+                index + 1,
+                event
             );
         }
         let (sender, receiver) = crossbeam_channel::bounded(1);
@@ -89,7 +119,7 @@ fn every_mechanics_template_edits_round_trips_and_exports_its_complete_worker_re
             row_count += sample.values.len();
         }
         let csv = String::from_utf8(
-            observations_csv(
+            observations_csv_compact(
                 &recording.metadata,
                 &recording.parameters,
                 &recording.samples,
@@ -106,9 +136,15 @@ fn every_mechanics_template_edits_round_trips_and_exports_its_complete_worker_re
 }
 
 #[test]
-fn every_mechanics_model_runs_all_applicable_methods_and_rejects_incompatible_ones() {
+fn every_extended_model_runs_all_applicable_methods_and_rejects_incompatible_ones() {
     for experiment in catalog::Experiment::ALL {
-        let catalog::Experiment::Mechanics(_) = experiment else {
+        if matches!(
+            experiment,
+            catalog::Experiment::Pendulum
+                | catalog::Experiment::Harmonic
+                | catalog::Experiment::Damped
+                | catalog::Experiment::Driven
+        ) {
             continue;
         };
         let project = experiment.project().expect("template");

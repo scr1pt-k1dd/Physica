@@ -1,5 +1,21 @@
 # Current project state
 
+## Milestone 0.4 accepted locally — 2026-12-11
+
+All ten new models passed native run/pause, 2D/3D, observed plots and declared
+reference channels. Camera orbit/pan/zoom, body picking and Fit passed. Heavy-top
+10-second save/reopen/full CSV has independent numerical/data acceptance; Kepler
+mass edit/Apply/run/save/reopen/resave passed with byte-identical authored file
+(SHA-256 dc106f878f7bb74bcee5891052e8b7949e0dd73b4db7c25b9874cc53c57feef2).
+All 35 independently reviewed source hashes still match. Final debug/optimized
+268 tests, fmt, Clippy and native optimized build are retained unchanged.
+Accepted distinct inventory is 19/40 experiments, 0/10 labs. Delivered scattering
+is excluded from that count pending mathematical identity review against Kepler.
+Next: commit final UI/docs/version, post-integration gates, package exact commit,
+publish/download-verify v0.4.0, then shared hooks and model integration for 0.5.
+See reports/v04-integration.md; historical checkpoints below are superseded.
+
+
 ## Milestone 0.4 freeze checks — 2026-12-11
 
 Ten models have independently reviewed source and eight independent production
