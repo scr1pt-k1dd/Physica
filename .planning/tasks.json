@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-11",
-  "statuses": ["backlog", "ready", "in_progress", "blocked", "review", "verified", "completed"],
+  "statuses": [
+    "backlog",
+    "ready",
+    "in_progress",
+    "blocked",
+    "review",
+    "verified",
+    "completed"
+  ],
   "tasks": [
     {
       "id": "DISC-01",
@@ -12,11 +20,27 @@
       "status": "completed",
       "depends_on": [],
       "estimated_complexity": "S",
-      "owned_paths": [".planning/STATE.md", "DEVELOPMENT.md"],
-      "deliverables": ["Local Git repository", "Documented host constraints", "Stable Rust 1.100.1 installed"],
-      "acceptance_criteria": ["Project directory was confirmed empty before changes", "Host, memory, graphics and privilege limits are recorded"],
-      "verification_commands": ["rustc --version", "cargo --version", "git status --short --branch"],
-      "risks": ["No sudo means native OS dependencies may be un-installable"]
+      "owned_paths": [
+        ".planning/STATE.md",
+        "DEVELOPMENT.md"
+      ],
+      "deliverables": [
+        "Local Git repository",
+        "Documented host constraints",
+        "Stable Rust 1.100.1 installed"
+      ],
+      "acceptance_criteria": [
+        "Project directory was confirmed empty before changes",
+        "Host, memory, graphics and privilege limits are recorded"
+      ],
+      "verification_commands": [
+        "rustc --version",
+        "cargo --version",
+        "git status --short --branch"
+      ],
+      "risks": [
+        "No sudo means native OS dependencies may be un-installable"
+      ]
     },
     {
       "id": "DISC-02",
@@ -25,13 +49,34 @@
       "wave": 0,
       "priority": "P0",
       "status": "completed",
-      "depends_on": ["DISC-01"],
+      "depends_on": [
+        "DISC-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["Cargo.toml", "Cargo.lock", "docs/TECH_STACK.md"],
-      "deliverables": ["Manifest-compatible dependency set", "Cargo.lock", "Native and target check log"],
-      "acceptance_criteria": ["Non-UI core workspace dependencies resolve", "Full UI dependency graph has a separate test status", "No incompatible duplicate WGPU API is used"],
-      "verification_commands": ["cargo tree -d", "cargo tree -i wgpu", "cargo check --workspace -j 2"],
-      "risks": ["Native build requirements may be blocked by missing elevation", "Published manifest compatibility does not prove all target builds"]
+      "owned_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "docs/TECH_STACK.md"
+      ],
+      "deliverables": [
+        "Manifest-compatible dependency set",
+        "Cargo.lock",
+        "Native and target check log"
+      ],
+      "acceptance_criteria": [
+        "Non-UI core workspace dependencies resolve",
+        "Full UI dependency graph has a separate test status",
+        "No incompatible duplicate WGPU API is used"
+      ],
+      "verification_commands": [
+        "cargo tree -d",
+        "cargo tree -i wgpu",
+        "cargo check --workspace -j 2"
+      ],
+      "risks": [
+        "Native build requirements may be blocked by missing elevation",
+        "Published manifest compatibility does not prove all target builds"
+      ]
     },
     {
       "id": "ARCH-01",
@@ -40,13 +85,31 @@
       "wave": 0,
       "priority": "P0",
       "status": "completed",
-      "depends_on": ["DISC-01"],
+      "depends_on": [
+        "DISC-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["docs/ARCHITECTURE.md", "docs/DEPENDENCY_GRAPH.md", "docs/adr/"],
-      "deliverables": ["Acyclic crate DAG", "Headless contracts", "ADRs"],
-      "acceptance_criteria": ["Physics has no GUI/render dependencies", "UI reads snapshots and sends commands", "Model, project, runtime and output data are distinct"],
-      "verification_commands": ["cargo tree -p physica-core"],
-      "risks": ["Contract/API changes after multiple agents begin will be costly"]
+      "owned_paths": [
+        "docs/ARCHITECTURE.md",
+        "docs/DEPENDENCY_GRAPH.md",
+        "docs/adr/"
+      ],
+      "deliverables": [
+        "Acyclic crate DAG",
+        "Headless contracts",
+        "ADRs"
+      ],
+      "acceptance_criteria": [
+        "Physics has no GUI/render dependencies",
+        "UI reads snapshots and sends commands",
+        "Model, project, runtime and output data are distinct"
+      ],
+      "verification_commands": [
+        "cargo tree -p physica-core"
+      ],
+      "risks": [
+        "Contract/API changes after multiple agents begin will be costly"
+      ]
     },
     {
       "id": "FOUND-01",
@@ -55,13 +118,31 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["ARCH-01"],
+      "depends_on": [
+        "ARCH-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-core/"],
-      "deliverables": ["Validated SI parameter metadata", "ODE model capability", "Observation/provenance schema", "Typed errors"],
-      "acceptance_criteria": ["Core compiles without UI/GPU/OS I/O", "Unknown, nonfinite and out-of-range values are rejected", "State dimensions and observation metadata are explicit"],
-      "verification_commands": ["cargo test -p physica-core", "cargo clippy -p physica-core --all-targets -- -D warnings"],
-      "risks": ["Model interface must not pretend all physics is an ODE"]
+      "owned_paths": [
+        "crates/physica-core/"
+      ],
+      "deliverables": [
+        "Validated SI parameter metadata",
+        "ODE model capability",
+        "Observation/provenance schema",
+        "Typed errors"
+      ],
+      "acceptance_criteria": [
+        "Core compiles without UI/GPU/OS I/O",
+        "Unknown, nonfinite and out-of-range values are rejected",
+        "State dimensions and observation metadata are explicit"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-core",
+        "cargo clippy -p physica-core --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "Model interface must not pretend all physics is an ODE"
+      ]
     },
     {
       "id": "FOUND-02",
@@ -70,13 +151,31 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-01"],
+      "depends_on": [
+        "FOUND-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-integrators/"],
-      "deliverables": ["Fixed-step RK4", "Diagnostics", "Analytic scalar ODE tests"],
-      "acceptance_criteria": ["Positive finite step required", "Nonfinite and dimensional state failures are explicit", "Analytic comparison shows refinement convergence", "No unsupported symplectic/stiff claims"],
-      "verification_commands": ["cargo test -p physica-integrators", "cargo clippy -p physica-integrators --all-targets -- -D warnings"],
-      "risks": ["An educational RK4 example may be misread as a universal solver"]
+      "owned_paths": [
+        "crates/physica-integrators/"
+      ],
+      "deliverables": [
+        "Fixed-step RK4",
+        "Diagnostics",
+        "Analytic scalar ODE tests"
+      ],
+      "acceptance_criteria": [
+        "Positive finite step required",
+        "Nonfinite and dimensional state failures are explicit",
+        "Analytic comparison shows refinement convergence",
+        "No unsupported symplectic/stiff claims"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-integrators",
+        "cargo clippy -p physica-integrators --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "An educational RK4 example may be misread as a universal solver"
+      ]
     },
     {
       "id": "FOUND-03",
@@ -85,13 +184,33 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-01", "FOUND-02"],
+      "depends_on": [
+        "FOUND-01",
+        "FOUND-02"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-classical/", "docs/experiments/pendulum.md"],
-      "deliverables": ["Point-mass pendulum model", "Energy and period observables", "Equation, assumptions, references and tests"],
-      "acceptance_criteria": ["Uses theta''=-(g/L)sin(theta) with documented sign and angle", "SI dimensions and parameter ranges are checked", "Finite-amplitude period reference is distinct from small-angle approximation", "Independent review required before verified"],
-      "verification_commands": ["cargo test -p physica-classical", "cargo test -p physica-integrators"],
-      "risks": ["Small-angle approximation is invalid at finite amplitude"]
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/pendulum.md"
+      ],
+      "deliverables": [
+        "Point-mass pendulum model",
+        "Energy and period observables",
+        "Equation, assumptions, references and tests"
+      ],
+      "acceptance_criteria": [
+        "Uses theta''=-(g/L)sin(theta) with documented sign and angle",
+        "SI dimensions and parameter ranges are checked",
+        "Finite-amplitude period reference is distinct from small-angle approximation",
+        "Independent review required before verified"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-classical",
+        "cargo test -p physica-integrators"
+      ],
+      "risks": [
+        "Small-angle approximation is invalid at finite amplitude"
+      ]
     },
     {
       "id": "FOUND-04",
@@ -100,13 +219,35 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-01", "FOUND-02", "FOUND-03"],
+      "depends_on": [
+        "FOUND-01",
+        "FOUND-02",
+        "FOUND-03"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": ["crates/physica-runtime/"],
-      "deliverables": ["Pause/resume/step/reset session", "Bounded worker commands", "Revisioned latest snapshots", "Observation memory policy"],
-      "acceptance_criteria": ["Worker owns mutable state", "UI snapshots do not carry mutable references", "State-changing commands never silently drop", "Shutdown cannot deadlock on full UI queue", "Fixed timestamps derive from integer tick"],
-      "verification_commands": ["cargo test -p physica-runtime", "cargo clippy -p physica-runtime --all-targets -- -D warnings"],
-      "risks": ["Output queue/backpressure and long-run memory cap need review"]
+      "owned_paths": [
+        "crates/physica-runtime/"
+      ],
+      "deliverables": [
+        "Pause/resume/step/reset session",
+        "Bounded worker commands",
+        "Revisioned latest snapshots",
+        "Observation memory policy"
+      ],
+      "acceptance_criteria": [
+        "Worker owns mutable state",
+        "UI snapshots do not carry mutable references",
+        "State-changing commands never silently drop",
+        "Shutdown cannot deadlock on full UI queue",
+        "Fixed timestamps derive from integer tick"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-runtime",
+        "cargo clippy -p physica-runtime --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "Output queue/backpressure and long-run memory cap need review"
+      ]
     },
     {
       "id": "FOUND-05",
@@ -115,13 +256,32 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-01"],
+      "depends_on": [
+        "FOUND-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-project/"],
-      "deliverables": [".physica JSON v1 DTO", "Size/schema/model validation", "Failure-safe sibling temporary write"],
-      "acceptance_criteria": ["Round-trip golden fixture passes", "Unknown fields/future schema are safely rejected", "User input limits are checked before parsing", "Failed save preserves prior document", "Project is not mislabeled as checkpoint"],
-      "verification_commands": ["cargo test -p physica-project", "cargo clippy -p physica-project --all-targets -- -D warnings"],
-      "risks": ["Rename durability and semantics vary across OS/filesystems"]
+      "owned_paths": [
+        "crates/physica-project/"
+      ],
+      "deliverables": [
+        ".physica JSON v1 DTO",
+        "Size/schema/model validation",
+        "Failure-safe sibling temporary write"
+      ],
+      "acceptance_criteria": [
+        "Round-trip golden fixture passes",
+        "Unknown fields/future schema are safely rejected",
+        "User input limits are checked before parsing",
+        "Failed save preserves prior document",
+        "Project is not mislabeled as checkpoint"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-project",
+        "cargo clippy -p physica-project --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "Rename durability and semantics vary across OS/filesystems"
+      ]
     },
     {
       "id": "ANALYSIS-01",
@@ -130,13 +290,31 @@
       "wave": 1,
       "priority": "P1",
       "status": "verified",
-      "depends_on": ["FOUND-01"],
+      "depends_on": [
+        "FOUND-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-analysis/"],
-      "deliverables": ["Observation-to-series projection", "Linear fit", "FFT convention and bins"],
-      "acceptance_criteria": ["No UI dependency", "Known line/sinusoid references pass", "FFT normalization and assumptions are documented", "Dimension and provenance are not erased"],
-      "verification_commands": ["cargo test -p physica-analysis", "cargo clippy -p physica-analysis --all-targets -- -D warnings"],
-      "risks": ["Frequency, amplitude and window conventions can be ambiguous"]
+      "owned_paths": [
+        "crates/physica-analysis/"
+      ],
+      "deliverables": [
+        "Observation-to-series projection",
+        "Linear fit",
+        "FFT convention and bins"
+      ],
+      "acceptance_criteria": [
+        "No UI dependency",
+        "Known line/sinusoid references pass",
+        "FFT normalization and assumptions are documented",
+        "Dimension and provenance are not erased"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-analysis",
+        "cargo clippy -p physica-analysis --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "Frequency, amplitude and window conventions can be ambiguous"
+      ]
     },
     {
       "id": "UX-01",
@@ -145,13 +323,27 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["ARCH-01"],
+      "depends_on": [
+        "ARCH-01"
+      ],
       "estimated_complexity": "S",
-      "owned_paths": ["docs/DESIGN_SYSTEM.md"],
-      "deliverables": ["Design tokens, layout, typography, accessibility and UX acceptance"],
-      "acceptance_criteria": ["Visually distinct from stock egui defaults", "Units/data provenance and semantic colors specified", "Keyboard, accessible labels and HiDPI considered"],
-      "verification_commands": ["Manual spec review against vertical-slice flow"],
-      "risks": ["Text size and dense control layout may harm accessibility"]
+      "owned_paths": [
+        "docs/DESIGN_SYSTEM.md"
+      ],
+      "deliverables": [
+        "Design tokens, layout, typography, accessibility and UX acceptance"
+      ],
+      "acceptance_criteria": [
+        "Visually distinct from stock egui defaults",
+        "Units/data provenance and semantic colors specified",
+        "Keyboard, accessible labels and HiDPI considered"
+      ],
+      "verification_commands": [
+        "Manual spec review against vertical-slice flow"
+      ],
+      "risks": [
+        "Text size and dense control layout may harm accessibility"
+      ]
     },
     {
       "id": "SLICE-01",
@@ -160,13 +352,39 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-03", "FOUND-04", "FOUND-05", "UX-01"],
+      "depends_on": [
+        "FOUND-03",
+        "FOUND-04",
+        "FOUND-05",
+        "UX-01"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": ["crates/physica-ui/src/main.rs", "crates/physica-ui/src/app.rs", "crates/physica-ui/src/theme.rs", "crates/physica-ui/Cargo.toml"],
-      "deliverables": ["Usable native window", "Header/run controls", "Inspector", "OLED design implementation"],
-      "acceptance_criteria": ["Can edit model parameter and see runtime state change", "UI makes no physics calculations", "No decorative/nonfunctional controls", "Headless code remains buildable without display"],
-      "verification_commands": ["cargo check -p physica-ui -j 2", "cargo test -p physica-ui", "cargo run -p physica-ui"],
-      "risks": ["Wayland background dialogs passed actual save/open/export and cancellation testing; other native platforms still require execution checks"]
+      "owned_paths": [
+        "crates/physica-ui/src/main.rs",
+        "crates/physica-ui/src/app.rs",
+        "crates/physica-ui/src/theme.rs",
+        "crates/physica-ui/Cargo.toml"
+      ],
+      "deliverables": [
+        "Usable native window",
+        "Header/run controls",
+        "Inspector",
+        "OLED design implementation"
+      ],
+      "acceptance_criteria": [
+        "Can edit model parameter and see runtime state change",
+        "UI makes no physics calculations",
+        "No decorative/nonfunctional controls",
+        "Headless code remains buildable without display"
+      ],
+      "verification_commands": [
+        "cargo check -p physica-ui -j 2",
+        "cargo test -p physica-ui",
+        "cargo run -p physica-ui"
+      ],
+      "risks": [
+        "Wayland background dialogs passed actual save/open/export and cancellation testing; other native platforms still require execution checks"
+      ]
     },
     {
       "id": "RENDER-01",
@@ -175,13 +393,33 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-04", "UX-01"],
+      "depends_on": [
+        "FOUND-04",
+        "UX-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-ui/src/scene_view.rs"],
-      "deliverables": ["2D scale/grid", "Pendulum bob/rod/vertical reference", "Trajectory drawing", "Responsive pan/zoom"],
-      "acceptance_criteria": ["Purely consumes snapshots", "No physical state mutation", "Coordinate convention and unit scale visible", "Handles empty/nonfinite/large values safely"],
-      "verification_commands": ["cargo check -p physica-ui -j 2", "cargo test -p physica-ui"],
-      "risks": ["World-to-screen coordinate inversion and HiDPI scaling"]
+      "owned_paths": [
+        "crates/physica-ui/src/scene_view.rs"
+      ],
+      "deliverables": [
+        "2D scale/grid",
+        "Pendulum bob/rod/vertical reference",
+        "Trajectory drawing",
+        "Responsive pan/zoom"
+      ],
+      "acceptance_criteria": [
+        "Purely consumes snapshots",
+        "No physical state mutation",
+        "Coordinate convention and unit scale visible",
+        "Handles empty/nonfinite/large values safely"
+      ],
+      "verification_commands": [
+        "cargo check -p physica-ui -j 2",
+        "cargo test -p physica-ui"
+      ],
+      "risks": [
+        "World-to-screen coordinate inversion and HiDPI scaling"
+      ]
     },
     {
       "id": "SLICE-02",
@@ -190,13 +428,31 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["ANALYSIS-01", "SLICE-01"],
+      "depends_on": [
+        "ANALYSIS-01",
+        "SLICE-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-ui/src/plot_panel.rs"],
-      "deliverables": ["Theta/time and energy/time plots", "Units, legend and plot selection"],
-      "acceptance_criteria": ["Graph data comes only from common observations", "Axes show units", "Simulated provenance is visible", "No silent truncation of output series beyond documented window"],
-      "verification_commands": ["cargo check -p physica-ui -j 2", "cargo test -p physica-analysis"],
-      "risks": ["Large series may require bounded preview/downsampling and explicit export"]
+      "owned_paths": [
+        "crates/physica-ui/src/plot_panel.rs"
+      ],
+      "deliverables": [
+        "Theta/time and energy/time plots",
+        "Units, legend and plot selection"
+      ],
+      "acceptance_criteria": [
+        "Graph data comes only from common observations",
+        "Axes show units",
+        "Simulated provenance is visible",
+        "No silent truncation of output series beyond documented window"
+      ],
+      "verification_commands": [
+        "cargo check -p physica-ui -j 2",
+        "cargo test -p physica-analysis"
+      ],
+      "risks": [
+        "Large series may require bounded preview/downsampling and explicit export"
+      ]
     },
     {
       "id": "SLICE-03",
@@ -205,13 +461,33 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["SLICE-01", "SLICE-02", "FOUND-05"],
+      "depends_on": [
+        "SLICE-01",
+        "SLICE-02",
+        "FOUND-05"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-ui/src/education_panel.rs", "docs/experiments/pendulum.md"],
-      "deliverables": ["Equation/assumptions/reference explanation", "Open/save project flow", "Explicit simulation label"],
-      "acceptance_criteria": ["Finite-amplitude and small-angle formulas are not conflated", "Project load errors are recoverable", "Save/reopen preserves model parameters"],
-      "verification_commands": ["cargo test -p physica-project", "cargo run -p physica-ui"],
-      "risks": ["Pedagogical simplification can be mistaken for model validity"]
+      "owned_paths": [
+        "crates/physica-ui/src/education_panel.rs",
+        "docs/experiments/pendulum.md"
+      ],
+      "deliverables": [
+        "Equation/assumptions/reference explanation",
+        "Open/save project flow",
+        "Explicit simulation label"
+      ],
+      "acceptance_criteria": [
+        "Finite-amplitude and small-angle formulas are not conflated",
+        "Project load errors are recoverable",
+        "Save/reopen preserves model parameters"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-project",
+        "cargo run -p physica-ui"
+      ],
+      "risks": [
+        "Pedagogical simplification can be mistaken for model validity"
+      ]
     },
     {
       "id": "VERIFY-01",
@@ -220,13 +496,29 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-03", "FOUND-02"],
+      "depends_on": [
+        "FOUND-03",
+        "FOUND-02"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": [".planning/reports/physics-review-pendulum.md"],
-      "deliverables": ["Independent derivation, unit/sign review, reference comparisons and findings"],
-      "acceptance_criteria": ["Reviewer did not author the model/integrator", "Findings cite source lines and equations", "P0 issues block claims", "No incorrect overclaim of RK4 energy conservation"],
-      "verification_commands": ["cargo test -p physica-classical -p physica-integrators -p physica-runtime"],
-      "risks": ["A passing test authored by the implementer is insufficient verification"]
+      "owned_paths": [
+        ".planning/reports/physics-review-pendulum.md"
+      ],
+      "deliverables": [
+        "Independent derivation, unit/sign review, reference comparisons and findings"
+      ],
+      "acceptance_criteria": [
+        "Reviewer did not author the model/integrator",
+        "Findings cite source lines and equations",
+        "P0 issues block claims",
+        "No incorrect overclaim of RK4 energy conservation"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-classical -p physica-integrators -p physica-runtime"
+      ],
+      "risks": [
+        "A passing test authored by the implementer is insufficient verification"
+      ]
     },
     {
       "id": "REVIEW-01",
@@ -235,13 +527,31 @@
       "wave": 1,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-01", "FOUND-02", "FOUND-04", "FOUND-05"],
+      "depends_on": [
+        "FOUND-01",
+        "FOUND-02",
+        "FOUND-04",
+        "FOUND-05"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": [".planning/reports/code-review-foundation.md"],
-      "deliverables": ["Review findings ranked critical/high/medium/low"],
-      "acceptance_criteria": ["No self-review", "Check overflow/limits, backpressure, worker shutdown, file save and public APIs", "Do not silently modify implementation"],
-      "verification_commands": ["cargo clippy --workspace --all-targets -- -D warnings", "cargo test --workspace"],
-      "risks": ["Concurrency bugs may be timing-dependent"]
+      "owned_paths": [
+        ".planning/reports/code-review-foundation.md"
+      ],
+      "deliverables": [
+        "Review findings ranked critical/high/medium/low"
+      ],
+      "acceptance_criteria": [
+        "No self-review",
+        "Check overflow/limits, backpressure, worker shutdown, file save and public APIs",
+        "Do not silently modify implementation"
+      ],
+      "verification_commands": [
+        "cargo clippy --workspace --all-targets -- -D warnings",
+        "cargo test --workspace"
+      ],
+      "risks": [
+        "Concurrency bugs may be timing-dependent"
+      ]
     },
     {
       "id": "SLICE-04",
@@ -250,13 +560,38 @@
       "wave": 2,
       "priority": "P0",
       "status": "completed",
-      "depends_on": ["SLICE-01", "RENDER-01", "SLICE-02", "SLICE-03", "VERIFY-01", "REVIEW-01", "PEND-COMP-01", "PLOT-SELECT-01", "VIEW-FIT-01"],
+      "depends_on": [
+        "SLICE-01",
+        "RENDER-01",
+        "SLICE-02",
+        "SLICE-03",
+        "VERIFY-01",
+        "REVIEW-01",
+        "PEND-COMP-01",
+        "PLOT-SELECT-01",
+        "VIEW-FIT-01"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": [".planning/STATE.md", "NIGHTLY_REPORT.md", "CHANGELOG.md"],
-      "deliverables": ["Integrated end-to-end pendulum scenario and gate report"],
-      "acceptance_criteria": ["User journey executes; model tests and independent review pass; save/open works; no fake controls", "No unsupported platform or visual-test claims"],
-      "verification_commands": ["cargo test --workspace -j 2", "cargo clippy --workspace --all-targets -- -D warnings", "cargo run -p physica-ui"],
-      "risks": ["UI environment or GPU can prevent interactive validation"]
+      "owned_paths": [
+        ".planning/STATE.md",
+        "NIGHTLY_REPORT.md",
+        "CHANGELOG.md"
+      ],
+      "deliverables": [
+        "Integrated end-to-end pendulum scenario and gate report"
+      ],
+      "acceptance_criteria": [
+        "User journey executes; model tests and independent review pass; save/open works; no fake controls",
+        "No unsupported platform or visual-test claims"
+      ],
+      "verification_commands": [
+        "cargo test --workspace -j 2",
+        "cargo clippy --workspace --all-targets -- -D warnings",
+        "cargo run -p physica-ui"
+      ],
+      "risks": [
+        "UI environment or GPU can prevent interactive validation"
+      ]
     },
     {
       "id": "CI-01",
@@ -265,13 +600,35 @@
       "wave": 1,
       "priority": "P1",
       "status": "review",
-      "depends_on": ["ARCH-01", "DISC-02"],
+      "depends_on": [
+        "ARCH-01",
+        "DISC-02"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": [".github/workflows/ci.yml", ".github/workflows/release.yml", "docs/BUILDING.md"],
-      "deliverables": ["Formatting/test/clippy Linux CI", "Windows/macOS build matrix design", "Build docs"],
-      "acceptance_criteria": ["Actions are pinned appropriately", "No secrets in PR workflow", "macOS notarization and Windows signing only occur when release credentials exist", "Local run isn't reported as cross-platform test"],
-      "verification_commands": ["cargo fmt --all -- --check", "cargo test --workspace -j 2", "cargo clippy --workspace --all-targets -- -D warnings"],
-      "risks": ["macOS hosted runners/signing credentials may be unavailable to this project"]
+      "owned_paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "docs/BUILDING.md"
+      ],
+      "deliverables": [
+        "Formatting/test/clippy Linux CI",
+        "Windows/macOS build matrix design",
+        "Build docs"
+      ],
+      "acceptance_criteria": [
+        "Actions are pinned appropriately",
+        "No secrets in PR workflow",
+        "macOS notarization and Windows signing only occur when release credentials exist",
+        "Local run isn't reported as cross-platform test"
+      ],
+      "verification_commands": [
+        "cargo fmt --all -- --check",
+        "cargo test --workspace -j 2",
+        "cargo clippy --workspace --all-targets -- -D warnings"
+      ],
+      "risks": [
+        "macOS hosted runners/signing credentials may be unavailable to this project"
+      ]
     },
     {
       "id": "EXPORT-01",
@@ -280,13 +637,29 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-04", "FOUND-05"],
+      "depends_on": [
+        "FOUND-04",
+        "FOUND-05"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-project/src/export.rs"],
-      "deliverables": ["Long-form CSV with exact SI values, units, dimensions, provenance and solver/model/parameter metadata", "UI export from full worker recording"],
-      "acceptance_criteria": ["Retained samples are exported independently of display coalescing", "Non-finite or inconsistent records are rejected", "Existing files survive encoding/write failures"],
-      "verification_commands": ["cargo test -p physica-project -p physica-runtime -p physica-ui -j 2"],
-      "risks": ["Large exports need bounded allocation and background I/O"]
+      "owned_paths": [
+        "crates/physica-project/src/export.rs"
+      ],
+      "deliverables": [
+        "Long-form CSV with exact SI values, units, dimensions, provenance and solver/model/parameter metadata",
+        "UI export from full worker recording"
+      ],
+      "acceptance_criteria": [
+        "Retained samples are exported independently of display coalescing",
+        "Non-finite or inconsistent records are rejected",
+        "Existing files survive encoding/write failures"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-project -p physica-runtime -p physica-ui -j 2"
+      ],
+      "risks": [
+        "Large exports need bounded allocation and background I/O"
+      ]
     },
     {
       "id": "PEND-COMP-01",
@@ -295,13 +668,32 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["FOUND-03", "VERIFY-01"],
+      "depends_on": [
+        "FOUND-03",
+        "VERIFY-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-classical/src/pendulum.rs", "docs/experiments/pendulum.md", ".planning/reports/pendulum-comparison.md"],
-      "deliverables": ["Additive small_angle_reference observable", "Analytic tests and approximation regime documentation"],
-      "acceptance_criteria": ["Reference is calculated by the headless model", "The linearized solution is distinguished from the nonlinear numerical trajectory", "Finite/time/phase failures are explicit", "Independent scientific review passes"],
-      "verification_commands": ["cargo test -p physica-classical --locked -j 2"],
-      "risks": ["Approximation discrepancy must not be presented as solver error"]
+      "owned_paths": [
+        "crates/physica-classical/src/pendulum.rs",
+        "docs/experiments/pendulum.md",
+        ".planning/reports/pendulum-comparison.md"
+      ],
+      "deliverables": [
+        "Additive small_angle_reference observable",
+        "Analytic tests and approximation regime documentation"
+      ],
+      "acceptance_criteria": [
+        "Reference is calculated by the headless model",
+        "The linearized solution is distinguished from the nonlinear numerical trajectory",
+        "Finite/time/phase failures are explicit",
+        "Independent scientific review passes"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-classical --locked -j 2"
+      ],
+      "risks": [
+        "Approximation discrepancy must not be presented as solver error"
+      ]
     },
     {
       "id": "PLOT-SELECT-01",
@@ -310,13 +702,32 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["SLICE-02"],
+      "depends_on": [
+        "SLICE-02"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-ui/src/plot_panel.rs", ".planning/reports/plot-selection.md"],
-      "deliverables": ["Angle/angular-velocity selector", "Energy selector", "Optional linearized comparison overlay"],
-      "acceptance_criteria": ["Graphs read common observations without physics calculations", "Changing selection preserves received preview history and correct units", "Buffers are bounded and reset by generation", "Native UI journey passes with PEND-COMP-01"],
-      "verification_commands": ["cargo test -p physica-ui --locked -j 2", "cargo run -p physica-ui --locked -j 2"],
-      "risks": ["Overlay observable integration is required before full user acceptance"]
+      "owned_paths": [
+        "crates/physica-ui/src/plot_panel.rs",
+        ".planning/reports/plot-selection.md"
+      ],
+      "deliverables": [
+        "Angle/angular-velocity selector",
+        "Energy selector",
+        "Optional linearized comparison overlay"
+      ],
+      "acceptance_criteria": [
+        "Graphs read common observations without physics calculations",
+        "Changing selection preserves received preview history and correct units",
+        "Buffers are bounded and reset by generation",
+        "Native UI journey passes with PEND-COMP-01"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-ui --locked -j 2",
+        "cargo run -p physica-ui --locked -j 2"
+      ],
+      "risks": [
+        "Overlay observable integration is required before full user acceptance"
+      ]
     },
     {
       "id": "VIEW-FIT-01",
@@ -325,13 +736,35 @@
       "wave": 2,
       "priority": "P0",
       "status": "verified",
-      "depends_on": ["RENDER-01"],
+      "depends_on": [
+        "RENDER-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-ui/src/scene_view.rs", ".planning/reports/pendulum-view-fit.md"],
-      "deliverables": ["Scale-independent camera fitting", "Length/resize/manual camera regression tests", "Independent source review and native acceptance"],
-      "acceptance_criteria": ["L=100 m pivot and full swing fit inside narrow and wide canvases", "Accepted length changes refit automatically", "Fitted view follows canvas resize", "Manual pan/zoom survives ordinary updates until Fit view or a changed length", "Only presentation changes; metre scale and simulation state remain valid"],
-      "verification_commands": ["cargo test -p physica-ui --locked -j 2", "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings", "Native Wayland long/short-length acceptance"],
-      "risks": ["Fixed camera zoom bounds can defeat Fit view", "Automatic fitting must not override intentional manual navigation"]
+      "owned_paths": [
+        "crates/physica-ui/src/scene_view.rs",
+        ".planning/reports/pendulum-view-fit.md"
+      ],
+      "deliverables": [
+        "Scale-independent camera fitting",
+        "Length/resize/manual camera regression tests",
+        "Independent source review and native acceptance"
+      ],
+      "acceptance_criteria": [
+        "L=100 m pivot and full swing fit inside narrow and wide canvases",
+        "Accepted length changes refit automatically",
+        "Fitted view follows canvas resize",
+        "Manual pan/zoom survives ordinary updates until Fit view or a changed length",
+        "Only presentation changes; metre scale and simulation state remain valid"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-ui --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native Wayland long/short-length acceptance"
+      ],
+      "risks": [
+        "Fixed camera zoom bounds can defeat Fit view",
+        "Automatic fitting must not override intentional manual navigation"
+      ]
     },
     {
       "id": "OSC-MODEL-01",
@@ -340,13 +773,36 @@
       "wave": 3,
       "priority": "P1",
       "status": "verified",
-      "depends_on": ["SLICE-04"],
+      "depends_on": [
+        "SLICE-04"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": ["crates/physica-classical/src/oscillator.rs", "crates/physica-classical/src/lib.rs", "docs/experiments/oscillator.md", ".planning/reports/oscillator-model.md"],
-      "deliverables": ["Single typed spring-oscillator ODE model", "Twelve SI observables", "Closed-form references, boundary and convergence tests"],
-      "acceptance_criteria": ["Approved oscillator contract implemented without core/runtime/UI dependencies", "All damping regimes and driven/DC/resonant initial-value solutions checked", "Parameter/state/output and energy/power boundaries validated", "Independent scientific review passes with recorded numerical errors and horizons"],
-      "verification_commands": ["cargo test -p physica-classical --locked -j 2", "cargo clippy -p physica-classical --all-targets --locked -j 2 -- -D warnings"],
-      "risks": ["Strong damping requires resolving fast decay scales", "Driven resonance can grow beyond authored initial-position bounds", "Model gate alone is not a completed UI scenario"]
+      "owned_paths": [
+        "crates/physica-classical/src/oscillator.rs",
+        "crates/physica-classical/src/lib.rs",
+        "docs/experiments/oscillator.md",
+        ".planning/reports/oscillator-model.md"
+      ],
+      "deliverables": [
+        "Single typed spring-oscillator ODE model",
+        "Twelve SI observables",
+        "Closed-form references, boundary and convergence tests"
+      ],
+      "acceptance_criteria": [
+        "Approved oscillator contract implemented without core/runtime/UI dependencies",
+        "All damping regimes and driven/DC/resonant initial-value solutions checked",
+        "Parameter/state/output and energy/power boundaries validated",
+        "Independent scientific review passes with recorded numerical errors and horizons"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-classical --locked -j 2",
+        "cargo clippy -p physica-classical --all-targets --locked -j 2 -- -D warnings"
+      ],
+      "risks": [
+        "Strong damping requires resolving fast decay scales",
+        "Driven resonance can grow beyond authored initial-position bounds",
+        "Model gate alone is not a completed UI scenario"
+      ]
     },
     {
       "id": "OSC-SCENARIO-01",
@@ -355,13 +811,38 @@
       "wave": 3,
       "priority": "P1",
       "status": "completed",
-      "depends_on": ["OSC-MODEL-01"],
+      "depends_on": [
+        "OSC-MODEL-01"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": ["crates/physica-ui/src/", ".planning/reports/oscillator-ui.md"],
-      "deliverables": ["Built-in experiment selector and metadata-driven drafts", "Observable-driven spring schematic and unit-correct plots", "Transactional project/model switching and preset file/CSV workflows"],
-      "acceptance_criteria": ["All three presets select a fresh paused run and real model parameters", "Rejected switches, open and apply preserve current run, draft and identity", "No physical state is calculated in UI or rendering", "Pendulum camera and comparison behavior remain tested", "All presets complete project/worker/CSV journeys with independent source and native review"],
-      "verification_commands": ["cargo test -p physica-ui --locked -j 2", "cargo test --workspace --locked -j 2", "cargo fmt --all -- --check", "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings", "Native Wayland preset/project/CSV acceptance"],
-      "risks": ["Independent model review must pass before scenario acceptance", "Equal generation counters across new runtimes require explicit preview clearing", "File operation and command completion identities must not cross workers"]
+      "owned_paths": [
+        "crates/physica-ui/src/",
+        ".planning/reports/oscillator-ui.md"
+      ],
+      "deliverables": [
+        "Built-in experiment selector and metadata-driven drafts",
+        "Observable-driven spring schematic and unit-correct plots",
+        "Transactional project/model switching and preset file/CSV workflows"
+      ],
+      "acceptance_criteria": [
+        "All three presets select a fresh paused run and real model parameters",
+        "Rejected switches, open and apply preserve current run, draft and identity",
+        "No physical state is calculated in UI or rendering",
+        "Pendulum camera and comparison behavior remain tested",
+        "All presets complete project/worker/CSV journeys with independent source and native review"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-ui --locked -j 2",
+        "cargo test --workspace --locked -j 2",
+        "cargo fmt --all -- --check",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native Wayland preset/project/CSV acceptance"
+      ],
+      "risks": [
+        "Independent model review must pass before scenario acceptance",
+        "Equal generation counters across new runtimes require explicit preview clearing",
+        "File operation and command completion identities must not cross workers"
+      ]
     },
     {
       "id": "PERF-01",
@@ -370,13 +851,27 @@
       "wave": 6,
       "priority": "P2",
       "status": "backlog",
-      "depends_on": ["SLICE-04"],
+      "depends_on": [
+        "SLICE-04"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["crates/physica-runtime/benches/", "docs/performance/"],
-      "deliverables": ["Reproducible benchmark protocol and baseline"],
-      "acceptance_criteria": ["Benchmark represents actual user models and records toolchain/machine/config", "Optimization is proposed only from measured bottleneck"],
-      "verification_commands": ["cargo bench -p physica-runtime"],
-      "risks": ["VM timing is noisy and is not a general release threshold"]
+      "owned_paths": [
+        "crates/physica-runtime/benches/",
+        "docs/performance/"
+      ],
+      "deliverables": [
+        "Reproducible benchmark protocol and baseline"
+      ],
+      "acceptance_criteria": [
+        "Benchmark represents actual user models and records toolchain/machine/config",
+        "Optimization is proposed only from measured bottleneck"
+      ],
+      "verification_commands": [
+        "cargo bench -p physica-runtime"
+      ],
+      "risks": [
+        "VM timing is noisy and is not a general release threshold"
+      ]
     },
     {
       "id": "GH-RELEASE-01",
@@ -385,13 +880,44 @@
       "wave": 3,
       "priority": "P1",
       "status": "completed",
-      "depends_on": ["OSC-SCENARIO-01"],
+      "depends_on": [
+        "OSC-SCENARIO-01"
+      ],
       "estimated_complexity": "M",
-      "owned_paths": ["README.md", "CHANGELOG.md", "LICENSE-MIT", "LICENSE-APACHE", "scripts/package_release.py", "docs/releases/", ".planning/reports/github-release.md"],
-      "deliverables": ["Optimized native package and SHA-256 checksums", "Versioned release notes", "Public GitHub repository and prerelease"],
-      "acceptance_criteria": ["Reviewed source and existing tests remain unchanged", "Optimized Linux ARM64 executable launches on the tested native host", "Extracted package includes examples, guides and dependency notices", "GitHub repository, prerelease and uploaded artifact hashes are verified"],
-      "verification_commands": ["cargo build -p physica-ui --release --locked -j 2", "python3 scripts/package_release.py --help", "Native optimized-binary smoke test", "gh release view v0.1.0 --repo jxzrx/Physica", "Download both release assets and verify SHA-256 against local files and SHA256SUMS"],
-      "risks": ["GitHub hosted CI cannot start while the repository owner account is locked for a billing issue", "New-account continuation cannot verify API access while GitHub DNS/network access fails; see .planning/reports/github-account-recovery.md", "Former temporary package files are absent; recover the original published assets and verify their recorded hashes", "Local ARM64/glibc artifact does not establish other-platform support", "Broader stable-release gates remain separate"]
+      "owned_paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
+        "scripts/package_release.py",
+        "docs/releases/",
+        ".planning/reports/github-release.md"
+      ],
+      "deliverables": [
+        "Optimized native package and SHA-256 checksums",
+        "Versioned release notes",
+        "Public GitHub repository and prerelease"
+      ],
+      "acceptance_criteria": [
+        "Reviewed source and existing tests remain unchanged",
+        "Optimized Linux ARM64 executable launches on the tested native host",
+        "Extracted package includes examples, guides and dependency notices",
+        "GitHub repository, prerelease and uploaded artifact hashes are verified"
+      ],
+      "verification_commands": [
+        "cargo build -p physica-ui --release --locked -j 2",
+        "python3 scripts/package_release.py --help",
+        "Native optimized-binary smoke test",
+        "gh release view v0.1.0 --repo jxzrx/Physica",
+        "Download both release assets and verify SHA-256 against local files and SHA256SUMS"
+      ],
+      "risks": [
+        "GitHub hosted CI cannot start while the repository owner account is locked for a billing issue",
+        "New-account continuation cannot verify API access while GitHub DNS/network access fails; see .planning/reports/github-account-recovery.md",
+        "Former temporary package files are absent; recover the original published assets and verify their recorded hashes",
+        "Local ARM64/glibc artifact does not establish other-platform support",
+        "Broader stable-release gates remain separate"
+      ]
     },
     {
       "id": "RELEASE-01",
@@ -400,13 +926,1833 @@
       "wave": 7,
       "priority": "P1",
       "status": "backlog",
-      "depends_on": ["CI-01", "PERF-01", "SLICE-04"],
+      "depends_on": [
+        "CI-01",
+        "PERF-01",
+        "SLICE-04"
+      ],
       "estimated_complexity": "L",
-      "owned_paths": ["docs/BUILDING.md", "CHANGELOG.md", ".github/workflows/release.yml"],
-      "deliverables": ["Platform-tested artifacts, docs and release notes"],
-      "acceptance_criteria": ["Release gate documented; all critical defects closed; tested artifact checksums recorded", "Only platforms actually tested are named as supported"],
-      "verification_commands": ["cargo test --workspace -j 2", "cargo build --workspace --release -j 2"],
-      "risks": ["Native cross-platform signing and packaging require platform runners/credentials"]
+      "owned_paths": [
+        "docs/BUILDING.md",
+        "CHANGELOG.md",
+        ".github/workflows/release.yml"
+      ],
+      "deliverables": [
+        "Platform-tested artifacts, docs and release notes"
+      ],
+      "acceptance_criteria": [
+        "Release gate documented; all critical defects closed; tested artifact checksums recorded",
+        "Only platforms actually tested are named as supported"
+      ],
+      "verification_commands": [
+        "cargo test --workspace -j 2",
+        "cargo build --workspace --release -j 2"
+      ],
+      "risks": [
+        "Native cross-platform signing and packaging require platform runners/credentials"
+      ]
+    },
+    {
+      "id": "V1-SCOPE-01",
+      "title": "Audit full v1 requirements and replace reduced stable scope",
+      "agent": "00",
+      "wave": 2,
+      "milestone": "0.2",
+      "priority": "P0",
+      "status": "completed",
+      "depends_on": [
+        "ARCH-01"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/V1_RELEASE_CRITERIA.md",
+        ".planning/V1_GAP_ANALYSIS.md",
+        ".planning/V1_EXECUTION_PLAN.md",
+        ".planning/v1_inventory.json",
+        ".planning/tasks.json",
+        "scripts/check_v1.py"
+      ],
+      "deliverables": [
+        "Audit full v1 requirements and replace reduced stable scope",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "All mandatory user requirements map to tasks",
+        "At least 40 mathematically distinct experiments and 10 labs have owners and validation",
+        "Empty ready queue never declares completion"
+      ],
+      "verification_commands": [
+        "python3 scripts/check_planning.py",
+        "python3 scripts/check_v1.py"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-NUM-02",
+      "title": "Mechanical solver capabilities and Euler/Verlet/leapfrog/adaptive RK",
+      "agent": "02",
+      "wave": 2,
+      "milestone": "0.2",
+      "priority": "P0",
+      "status": "in_progress",
+      "depends_on": [
+        "V1-SCOPE-01",
+        "FOUND-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-core/src/model.rs",
+        "crates/physica-core/src/lib.rs",
+        "crates/physica-integrators/",
+        "docs/NUMERICAL_METHODS.md"
+      ],
+      "deliverables": [
+        "Mechanical solver capabilities and Euler/Verlet/leapfrog/adaptive RK",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Explicit mechanical state capability; incompatible methods rejected",
+        "Analytical accuracy/refinement tests and independent numerical review",
+        "Bounded adaptive accept/reject diagnostics and component-aware tolerance semantics"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-integrators -j 2",
+        "cargo clippy -p physica-integrators --all-targets -j 2 -- -D warnings"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-MECH-02",
+      "title": "Eight distinct classical mechanics experiments",
+      "agent": "03",
+      "wave": 2,
+      "milestone": "0.2",
+      "priority": "P0",
+      "status": "in_progress",
+      "depends_on": [
+        "V1-SCOPE-01",
+        "FOUND-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/mechanics.md"
+      ],
+      "deliverables": [
+        "Eight distinct classical mechanics experiments",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Projectile/linear drag/quadratic drag/incline/Atwood/double pendulum/coupled springs/contact equations and limits",
+        "SI observables and editable parameters",
+        "Independent batch references and finite-time convergence/invariant tests"
+      ],
+      "verification_commands": [
+        "cargo test -p physica-classical -j 2"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-WORKBENCH-02",
+      "title": "Integrate mechanics catalogue, numerical choice, project persistence and generic plots/scenes",
+      "agent": "00",
+      "wave": 2,
+      "milestone": "0.2",
+      "priority": "P0",
+      "status": "backlog",
+      "depends_on": [
+        "V1-NUM-02",
+        "V1-MECH-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-runtime/",
+        "crates/physica-project/",
+        "crates/physica-ui/",
+        "examples/mechanics/"
+      ],
+      "deliverables": [
+        "Integrate mechanics catalogue, numerical choice, project persistence and generic plots/scenes",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "All eight experiments load/edit/run/save/reopen/export CSV",
+        "Only applicable solvers selectable; persisted solver and error controls",
+        "Unit-correct multi-body scenes, trajectories, plot selectors, metadata education",
+        "Old schema projects remain readable",
+        "Analytical-versus-numerical overlays for available references read from model observations; every new model has a quantitative reference workflow"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo fmt --all -- --check",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native mechanics workbench smoke"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-02",
+      "title": "Independent mechanics/numerics acceptance and 0.2 prerelease",
+      "agent": "12",
+      "wave": 2,
+      "milestone": "0.2",
+      "priority": "P0",
+      "status": "backlog",
+      "depends_on": [
+        "V1-WORKBENCH-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/reports/v0.2-acceptance.md",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Independent mechanics/numerics acceptance and 0.2 prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Reviewer differs from implementer",
+        "Full workspace gates and native tested binary pass",
+        "Version/tag/assets/checksums and limitations verified after download"
+      ],
+      "verification_commands": [
+        "Full workspace gates",
+        "Native smoke",
+        "gh release view v0.2.0"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-SCENE-03",
+      "title": "Typed authoring scenes, IDs, validation and versioned persistence",
+      "agent": "00",
+      "wave": 3,
+      "milestone": "0.3",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-core/",
+        "crates/physica-project/"
+      ],
+      "deliverables": [
+        "Typed authoring scenes, IDs, validation and versioned persistence",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Points and rigid bodies; forces, spring/rod/thread/hinge references validate",
+        "Strict scene schema migration and original-file preservation"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-SCENE-03",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-CONTACT-03",
+      "title": "Scene dynamics, constraints and collision stepping",
+      "agent": "03",
+      "wave": 3,
+      "milestone": "0.3",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-SCENE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "crates/physica-runtime/"
+      ],
+      "deliverables": [
+        "Scene dynamics, constraints and collision stepping",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Momentum/energy/contact/constraint residual references",
+        "Correct unilateral threads, hinges, external force units and stable fixed stepping"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-CONTACT-03",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-EDITOR-03",
+      "title": "Object editor with inspector, drag, multiselect and undo/redo",
+      "agent": "07",
+      "wave": 3,
+      "milestone": "0.3",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-SCENE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Object editor with inspector, drag, multiselect and undo/redo",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Create/delete/multiselect/drag with stable IDs",
+        "Undo/redo compound edits; invalid scenes never activate"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-EDITOR-03",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-MEASURE-03",
+      "title": "Scene rulers, protractors, probes and force vectors",
+      "agent": "06",
+      "wave": 3,
+      "milestone": "0.3",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-EDITOR-03",
+        "V1-CONTACT-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/",
+        "crates/physica-core/"
+      ],
+      "deliverables": [
+        "Scene rulers, protractors, probes and force vectors",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Length/angle/time/force tools retain explicit SI units",
+        "Vectors use observations and graphics never mutates physics"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-MEASURE-03",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-ROT-04",
+      "title": "Inertia tensors, rolling, torsion, Euler top and heavy gyroscope",
+      "agent": "03",
+      "wave": 4,
+      "milestone": "0.4",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/rotation.md"
+      ],
+      "deliverables": [
+        "Inertia tensors, rolling, torsion, Euler top and heavy gyroscope",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Positive inertia and principal axes/reference frames",
+        "Quaternion norm, angular momentum and tested finite-time torque limits"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-ROT-04",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-FRAME-04",
+      "title": "Coriolis and Foucault rotating-frame experiments",
+      "agent": "03",
+      "wave": 4,
+      "milestone": "0.4",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/frames.md"
+      ],
+      "deliverables": [
+        "Coriolis and Foucault rotating-frame experiments",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Inertial-transform comparison and latitude-dependent precession",
+        "Sign conventions and domains in model notes"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-FRAME-04",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GRAV-04",
+      "title": "Kepler, three-body, scattering and restricted three-body",
+      "agent": "03",
+      "wave": 4,
+      "milestone": "0.4",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/gravity.md"
+      ],
+      "deliverables": [
+        "Kepler, three-body, scattering and restricted three-body",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Singularities have declared stopping/softening policy",
+        "Kepler period, reciprocal force, barycenter/Jacobi references"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-GRAV-04",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-VIEW3-04",
+      "title": "3D viewport, navigation, picking, vectors and principal axes",
+      "agent": "06",
+      "wave": 4,
+      "milestone": "0.4",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-ROT-04"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "3D viewport, navigation, picking, vectors and principal axes",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Real perspective spatial scene with depth and camera controls",
+        "Read-only snapshots; positions and axes match physics frame",
+        "2D and headless paths work independently of 3D renderer"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-VIEW3-04",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-WAVE-05",
+      "title": "String PDE, dispersive lattice and two-source interference",
+      "agent": "03",
+      "wave": 5,
+      "milestone": "0.5",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-04"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/waves.md"
+      ],
+      "deliverables": [
+        "String PDE, dispersive lattice and two-source interference",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Boundary conditions/CFL stability explicit",
+        "Mode frequencies/dispersion and intensity superposition references"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-WAVE-05",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-OPTICS-05",
+      "title": "Diffraction, double slit, interfaces and thin lenses",
+      "agent": "03",
+      "wave": 5,
+      "milestone": "0.5",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-04"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/optics.md"
+      ],
+      "deliverables": [
+        "Diffraction, double slit, interfaces and thin lenses",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Sinc limit at zero, energy/intensity units, paraxial/far-field limits",
+        "Snell critical angle, focal cases and magnification reference tests"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-OPTICS-05",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-EM-05",
+      "title": "Charge fields, dipoles, cyclotron/crossed fields and RLC",
+      "agent": "03",
+      "wave": 5,
+      "milestone": "0.5",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-04"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/electrodynamics.md"
+      ],
+      "deliverables": [
+        "Charge fields, dipoles, cyclotron/crossed fields and RLC",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Electric/magnetic units and charge singularities explicit",
+        "Lorentz orthogonality, drift/circuit analytical comparisons"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-EM-05",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-FIELDVIEW-05",
+      "title": "Vector fields, heatmaps and wave/optics viewport",
+      "agent": "06",
+      "wave": 5,
+      "milestone": "0.5",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-WAVE-05",
+        "V1-OPTICS-05",
+        "V1-EM-05"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Vector fields, heatmaps and wave/optics viewport",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Scalar colorbars and vector scales carry units",
+        "Field samples from physics with bounded allocation and responsive controls"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-FIELDVIEW-05",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-THERMO-06",
+      "title": "Cooling, reservoirs, heat PDE, ideal cycle and nonideal gas",
+      "agent": "03",
+      "wave": 6,
+      "milestone": "0.6",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-05"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/thermodynamics.md"
+      ],
+      "deliverables": [
+        "Cooling, reservoirs, heat PDE, ideal cycle and nonideal gas",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "First-law balances and absolute temperature domains",
+        "Analytical cooling and diffusion convergence; cycle work/heat references"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-THERMO-06",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-MD-06",
+      "title": "Molecular gas dynamics and statistical instruments",
+      "agent": "03",
+      "wave": 6,
+      "milestone": "0.6",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-05"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/molecular.md"
+      ],
+      "deliverables": [
+        "Molecular gas dynamics and statistical instruments",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Seeded reproducibility metadata; finite cutoff and boundary contract",
+        "Momentum/energy/temperature finite-size statistical checks"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-MD-06",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-CHAOS-06",
+      "title": "Duffing, Lorenz, Van der Pol and logistic bifurcations",
+      "agent": "03",
+      "wave": 6,
+      "milestone": "0.6",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-05"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "docs/experiments/chaos.md"
+      ],
+      "deliverables": [
+        "Duffing, Lorenz, Van der Pol and logistic bifurcations",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Finite-time convergence/equilibria and invariant-domain tests",
+        "Phase portraits and Poincare/bifurcation controls; no long-horizon identity claim"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-CHAOS-06",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-STATS-07",
+      "title": "Statistical analysis, derivative, quadrature and uncertainty",
+      "agent": "08",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-analysis/"
+      ],
+      "deliverables": [
+        "Statistical analysis, derivative, quadrature and uncertainty",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Stable summary statistics, nonuniform differentiation/integration",
+        "Covariance/Jacobian uncertainty propagation with dimensions retained"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-STATS-07",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-FIT-07",
+      "title": "Nonlinear least squares and interactive FFT workbench",
+      "agent": "08",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-STATS-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-analysis/",
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Nonlinear least squares and interactive FFT workbench",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Linear/nonlinear fit residuals, convergence and conditioning reported",
+        "FFT uniform sampling/window/aliasing/gain controls visible"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-FIT-07",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-EXPR-07",
+      "title": "Bounded safe mathematical expression parser",
+      "agent": "08",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-SCOPE-01"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-analysis/"
+      ],
+      "deliverables": [
+        "Bounded safe mathematical expression parser",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "No eval/process/file/network capabilities",
+        "Depth/size/evaluation budget and malformed-domain tests"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-EXPR-07",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-USERODE-07",
+      "title": "User differential equations with units and solver compatibility",
+      "agent": "02",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-EXPR-07",
+        "V1-NUM-02"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-classical/",
+        "crates/physica-ui/",
+        "crates/physica-project/"
+      ],
+      "deliverables": [
+        "User differential equations with units and solver compatibility",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Safe expression state/parameter schema and dimensional checks",
+        "Finite numerical failures recover without changing prior project"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-USERODE-07",
+        "Independent science review"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LABCORE-07",
+      "title": "Virtual instruments, seeded noise, resolution and measurement tables",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-STATS-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-analysis/",
+        "crates/physica-core/",
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Virtual instruments, seeded noise, resolution and measurement tables",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Instrument resolution, noise distribution/seed and sampling recorded",
+        "Series tables with propagated uncertainties; every output labelled simulated"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-LABCORE-07",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-EXPORT-07",
+      "title": "JSON/SVG/PNG/LaTeX/Markdown scientific export",
+      "agent": "10",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-FIT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-project/",
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "JSON/SVG/PNG/LaTeX/Markdown scientific export",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Read-back JSON and rendered SVG/PNG validated",
+        "Axes/fonts/units/provenance included; escaped LaTeX/Markdown",
+        "PDF mechanism evaluated; implement if reliable, otherwise record dependency and offer SVG/LaTeX print path"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-EXPORT-07",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-I18N-08",
+      "title": "Russian and English localization",
+      "agent": "07",
+      "wave": 8,
+      "milestone": "0.8",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/",
+        "docs/"
+      ],
+      "deliverables": [
+        "Russian and English localization",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "All product controls/errors/model notes in both locales",
+        "Units/math identifiers remain stable across language changes"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-I18N-08",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-TABS-08",
+      "title": "Project tabs, command palette and keyboard shortcuts",
+      "agent": "07",
+      "wave": 8,
+      "milestone": "0.8",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Project tabs, command palette and keyboard shortcuts",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Independent projects and unsaved-close handling",
+        "Searchable commands and documented conflict-free keyboard routes"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-TABS-08",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-RECOVER-08",
+      "title": "Autosave, crash recovery and explicit format migrations",
+      "agent": "10",
+      "wave": 8,
+      "milestone": "0.8",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-SCENE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-project/",
+        "crates/physica-ui/"
+      ],
+      "deliverables": [
+        "Autosave, crash recovery and explicit format migrations",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Interrupted write preserves saved project",
+        "Recovery offers newest valid authored project; checkpoints separately labelled",
+        "Older fixtures migrate; future schemas are never destructively rewritten"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-RECOVER-08",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-UX-08",
+      "title": "OLED Dark Mono responsive professional workbench",
+      "agent": "07",
+      "wave": 8,
+      "milestone": "0.8",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-I18N-08",
+        "V1-TABS-08",
+        "V1-RECOVER-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/physica-ui/",
+        "docs/USER_GUIDE.md"
+      ],
+      "deliverables": [
+        "OLED Dark Mono responsive professional workbench",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Catalogue/viewport/object tree/inspector/resizable panels remain usable at small/wide sizes",
+        "Legible contrast, educational help and keyboard journeys with native captures"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-UX-08",
+        "Native functional/render validation"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-PERF-09",
+      "title": "Representative CPU/memory/render profiling and optimization",
+      "agent": "13",
+      "wave": 9,
+      "milestone": "0.9",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/",
+        "docs/verification/"
+      ],
+      "deliverables": [
+        "Representative CPU/memory/render profiling and optimization",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Record hardware/toolchain/input and representative large scenes",
+        "Only measured bottlenecks optimized; accuracy budgets unchanged"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-PERF-09",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-HARDEN-09",
+      "title": "Hostile input, recovery, lifecycle and full user-journey testing",
+      "agent": "11",
+      "wave": 9,
+      "milestone": "0.9",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "crates/",
+        "docs/verification/"
+      ],
+      "deliverables": [
+        "Hostile input, recovery, lifecycle and full user-journey testing",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Malformed projects/expressions/scenes bounded and nonpanicking",
+        "No known critical defects; 40 experiments and 10 lab end-to-end acceptance"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-HARDEN-09",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-PLATFORM-09",
+      "title": "Cross-platform build/test/package matrix and artifact smoke",
+      "agent": "13",
+      "wave": 9,
+      "milestone": "0.9",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".github/workflows/",
+        "scripts/",
+        "docs/BUILDING.md"
+      ],
+      "deliverables": [
+        "Cross-platform build/test/package matrix and artifact smoke",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Linux x86_64/ARM64, macOS ARM64 and Windows x86_64 built where available",
+        "Published supported platform binaries are tested and checksummed",
+        "Unavailable native execution explicitly listed and never claimed verified"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-PLATFORM-09",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-DOCS-10",
+      "title": "Complete model, laboratory, user and contributor documentation",
+      "agent": "14",
+      "wave": 10,
+      "milestone": "1.0",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/",
+        "README.md",
+        "DEVELOPMENT.md"
+      ],
+      "deliverables": [
+        "Complete model, laboratory, user and contributor documentation",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Equation/units/assumptions/reference material for all accepted inventory entries",
+        "Installation/troubleshooting and bilingual tutorials match actual UI"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-DOCS-10",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-FINAL-10",
+      "title": "Independent final v1.0 acceptance and stable publication",
+      "agent": "12",
+      "wave": 10,
+      "milestone": "1.0",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-09",
+        "V1-DOCS-10"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock",
+        "docs/releases/"
+      ],
+      "deliverables": [
+        "Independent final v1.0 acceptance and stable publication",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "All V1_RELEASE_CRITERIA have immutable evidence and independent signoff",
+        "At least 40 distinct accepted experiments and 10 labs",
+        "No critical defects, supported native binaries smoke-tested, licenses and downloaded hashes verified"
+      ],
+      "verification_commands": [
+        "Targeted analytical/functional tests for V1-FINAL-10",
+        "Targeted headless and integration checks"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-03",
+      "title": "Milestone 0.3 integration and prerelease",
+      "agent": "00",
+      "wave": 3,
+      "milestone": "0.3",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-CONTACT-03",
+        "V1-EDITOR-03",
+        "V1-MEASURE-03"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.3 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-04",
+      "title": "Milestone 0.4 integration and prerelease",
+      "agent": "00",
+      "wave": 4,
+      "milestone": "0.4",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-ROT-04",
+        "V1-FRAME-04",
+        "V1-GRAV-04",
+        "V1-VIEW3-04"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.4 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-05",
+      "title": "Milestone 0.5 integration and prerelease",
+      "agent": "00",
+      "wave": 5,
+      "milestone": "0.5",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-WAVE-05",
+        "V1-OPTICS-05",
+        "V1-EM-05",
+        "V1-FIELDVIEW-05"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.5 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-06",
+      "title": "Milestone 0.6 integration and prerelease",
+      "agent": "00",
+      "wave": 6,
+      "milestone": "0.6",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-THERMO-06",
+        "V1-MD-06",
+        "V1-CHAOS-06"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.6 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-07",
+      "title": "Milestone 0.7 integration and prerelease",
+      "agent": "00",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-FIT-07",
+        "V1-USERODE-07",
+        "V1-EXPORT-07",
+        "V1-LAB-01",
+        "V1-LAB-02",
+        "V1-LAB-03",
+        "V1-LAB-04",
+        "V1-LAB-05",
+        "V1-LAB-06",
+        "V1-LAB-07",
+        "V1-LAB-08",
+        "V1-LAB-09",
+        "V1-LAB-10"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.7 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-08",
+      "title": "Milestone 0.8 integration and prerelease",
+      "agent": "00",
+      "wave": 8,
+      "milestone": "0.8",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-GATE-06",
+        "V1-GATE-07",
+        "V1-UX-08"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.8 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-GATE-09",
+      "title": "Milestone 0.9 integration and prerelease",
+      "agent": "00",
+      "wave": 9,
+      "milestone": "0.9",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-PERF-09",
+        "V1-HARDEN-09",
+        "V1-PLATFORM-09"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        ".planning/",
+        "docs/releases/",
+        "CHANGELOG.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "deliverables": [
+        "Milestone 0.9 integration and prerelease",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Full workspace formatting/test/clippy gates pass",
+        "Native finished workflows accepted; evidence updated",
+        "Version/tag/prerelease, only tested binaries, SHA256SUMS and remote download checked"
+      ],
+      "verification_commands": [
+        "cargo test --workspace --locked -j 2",
+        "cargo clippy --workspace --all-targets --locked -j 2 -- -D warnings",
+        "Native milestone workflows"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-01",
+      "title": "Measure g from pendulum periods",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "FOUND-03",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/pendulum-gravity.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Measure g from pendulum periods",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-02",
+      "title": "Determine spring stiffness",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "OSC-SCENARIO-01",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/spring-stiffness.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Determine spring stiffness",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-03",
+      "title": "Estimate a damping coefficient",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-MECH-02",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/viscous-damping.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Estimate a damping coefficient",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-04",
+      "title": "Measure projectile range and uncertainty",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-MECH-02",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/projectile-range.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Measure projectile range and uncertainty",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-05",
+      "title": "Test momentum conservation in collisions",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-MECH-02",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/momentum.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Test momentum conservation in collisions",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-06",
+      "title": "Measure coupled normal-mode frequencies",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-MECH-02",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/normal-modes.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Measure coupled normal-mode frequencies",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-07",
+      "title": "Determine a moment of inertia",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-ROT-04",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/inertia.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Determine a moment of inertia",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-08",
+      "title": "Test Kepler third law",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-GRAV-04",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/kepler-law.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Test Kepler third law",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-09",
+      "title": "Measure refractive index",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-OPTICS-05",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/refraction-index.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Measure refractive index",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
+    },
+    {
+      "id": "V1-LAB-10",
+      "title": "Fit a thermal relaxation rate",
+      "agent": "09",
+      "wave": 7,
+      "milestone": "0.7",
+      "priority": "P1",
+      "status": "backlog",
+      "depends_on": [
+        "V1-LABCORE-07",
+        "V1-THERMO-06",
+        "V1-EXPORT-07"
+      ],
+      "estimated_complexity": "L",
+      "owned_paths": [
+        "docs/labs/cooling-rate.md",
+        "crates/physica-ui/",
+        "examples/labs/"
+      ],
+      "deliverables": [
+        "Fit a thermal relaxation rate",
+        "Documented implementation and acceptance evidence"
+      ],
+      "acceptance_criteria": [
+        "Complete simulated lab with objective/procedure/instruments/noise/resolution",
+        "Measurement series/table, fitted result, uncertainty and reference acceptance",
+        "Editable parameters and scientific report export"
+      ],
+      "verification_commands": [
+        "Headless seeded instrument/analysis reference",
+        "Native complete laboratory journey"
+      ],
+      "risks": [
+        "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
+      ]
     }
-  ]
+  ],
+  "release_target": "1.0.0",
+  "completion_rule": "All mandatory release criteria require executed evidence; no ready tasks never implies completion."
 }

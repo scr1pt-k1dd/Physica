@@ -1,44 +1,25 @@
 # Physica product scope
 
-## Product promise
+Canonical repository: https://github.com/scr1pt-k1dd/Physica.
 
-Physica is a desktop-first, scientifically transparent environment for authoring, running, inspecting, and reporting interactive physical simulations. It is an educational/research tool, not a certified engineering solver. Every result must make the equations, assumptions, units, solver, sample provenance, and limitations discoverable.
+Physica is a desktop scientific environment for authoring, running, inspecting and reporting interactive physical simulations. It is educational/research software, with discoverable equations, assumptions, SI units, solver/error controls, provenance and limitations. All synthetic measurements are visibly labelled simulated.
 
-## Release scope
+## Mandatory stable v1.0 target
 
-### P0 — required foundation
+The user-authorized full scope is normative in [V1_RELEASE_CRITERIA.md](V1_RELEASE_CRITERIA.md). Earlier planning limited stable scope to 8–12 scenarios and deferred 3D/user equations; that scope is superseded. Do not remove mandatory features to declare completion.
 
-- Headless model and numerical contracts, SI-facing parameters, validated values, explicit error reporting.
-- Deterministic fixed-step runtime for the first ODE model, pause/resume/step, run metadata, and immutable snapshots.
-- Native desktop app with a deliberate OLED dark design, two-panel visualization/inspector, meaningful parameter editing, and an actual result plot.
-- One complete mathematical pendulum experiment with nonlinear equation, small-angle comparison, energy/period diagnostics, analytical reference tests, and a clearly labelled simulated experiment.
-- Versioned JSON `.physica` project save/load, schema validation, limits, and failure-safe writes.
-- Independent science/review gates, build/test CI, and useful documentation.
+- At least 40 mathematically distinct interactive experiments across kinematics, dynamics, oscillations, rotation, noninertial frames, gravity, waves, electrodynamics, thermodynamics, optics and nonlinear/chaotic dynamics. Parameter presets count once.
+- RK4, semi-implicit Euler, velocity Verlet, leapfrog and adaptive Runge–Kutta with mathematically valid compatibility, configurable steps/tolerances and error diagnostics.
+- Universal typed scene sandbox: point masses and rigid bodies, springs/rods/threads/hinges, applied forces, collisions, create/delete/inspect/drag/multiselect, undo/redo, saved scenes and measurement tools.
+- Scientific 2D/3D views, force/velocity/acceleration vectors, trajectories, vector fields, phase portraits, FFT spectra, heatmaps, inertia tensors/principal axes and analytical/numerical comparisons.
+- Linear/nonlinear least squares, FFT, statistics, differentiation/integration, uncertainty propagation, bounded safe expressions and user differential equations.
+- At least ten complete virtual laboratories with instruments, seeded noise, resolution, measurement tables, uncertainty analysis and reporting.
+- OLED Dark Mono workbench: catalogue, viewport, object tree, inspector, configurable panels, project tabs, command palette, shortcuts, Russian/English UI and educational help; responsive small/wide layouts.
+- Versioned `.physica`, CSV/JSON/SVG/PNG/LaTeX/Markdown, autosave/crash recovery. Add PDF if a reliable generation mechanism is available and document the mechanism assessment.
+- Independent risk-based science/architecture review, automated/hostile-input/workflow tests, representative performance validation and tested artifacts for every platform claimed supported.
 
-### P1 — first stable release target
+GPU compute, arbitrary binary plugins, browser deployment and massive-scale hydrodynamics are not needed to preserve these criteria. Physics stays headless/CPU-capable. A saved authored project is not a runtime checkpoint.
 
-Complete, independently reviewed vertical scenarios: nonlinear/simple pendulum, harmonic oscillator, damped oscillator, driven oscillator, two-body Kepler orbit, basic elastic collisions/contact experiment, 1D wave modes, geometric refraction/reflection, Newton cooling/ideal-gas cycle, and FFT/least-squares measurement analysis. Prefer 8–12 finished scenarios over a catalogue of empty shells.
+## Delivery and accounting
 
-### P2 — advanced
-
-Coupled oscillators; rotation and gyroscopes; restricted N-body systems; vector fields and heatmaps; uncertainty propagation; virtual instruments/noise; experiment comparison; report-quality graph export; larger scientific analysis tools; richer 3D navigation/editing after the 2D slice is stable.
-
-### P3 — experimental / not release blockers
-
-GPU compute, user-defined differential equations, arbitrary plugins, hydrodynamics, massive N-body, wave optics, WASM deployment, PDF export, model exchange/import standards, general-purpose universal 3D authoring.
-
-## Explicit scope choices
-
-- **Universal 3D editor:** not for P0; expensive camera/picking/manipulation/accessibility scope. Start with a polished 2D editor and focused 3D viewport only when a finished v1 scenario needs it.
-- **GPU compute:** not a physics prerequisite. Consider only after a representative CPU benchmark proves a bottleneck and a separate numerical parity gate exists.
-- **User ODEs:** P2; requires expression parsing, dimensional/type validation, cost limits, solver events and safe failure handling. No arbitrary code execution.
-- **Hydrodynamics / large N-body / wave optics:** P2/P3; each needs its own discretization, solver and verification program; not hollow feature toggles.
-- **WASM:** retain portability-friendly core boundaries; deployment is non-blocking because browser filesystem, threading, COOP/COEP, storage and graphics differ materially.
-- **PDF export:** not a blocker. Begin with CSV data and SVG/PNG publication graphs; add PDF only after report requirements and fonts/layout are specified.
-
-## User journeys
-
-1. Open a template, edit length/gravity/initial angle, run/pause/step, inspect trajectory and energy, and compare against the small-angle reference.
-2. Add/remove plot series and select measured variables; units appear on axes and values.
-3. Save/reopen a project and receive a typed validation/migration error without overwriting the original.
-4. Export observations with solver/model/seed provenance and an explicit simulated-data label.
+The [gap analysis](../.planning/V1_GAP_ANALYSIS.md), [execution plan](../.planning/V1_EXECUTION_PLAN.md), task registry and inventory track evidence. No ready tasks is a scheduling problem, not release acceptance. Preserve valid evidence for unchanged code; expand functionality rather than repeatedly reviewing the baseline pendulum. Native GUI execution must be distinguished from hosted compile/test results.

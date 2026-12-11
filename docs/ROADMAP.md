@@ -1,4 +1,23 @@
-# Delivery roadmap
+# Delivery roadmap to v1.0
+
+The normative release gates are [V1_RELEASE_CRITERIA.md](V1_RELEASE_CRITERIA.md). The autonomous [execution plan](../.planning/V1_EXECUTION_PLAN.md) and registry supersede the earlier wave scope below.
+
+| Milestone | Scope |
+| --- | --- |
+| 0.2 Classical Mechanics | Numerical methods, kinematics/dynamics, double pendulum, coupled oscillators/contact and conservation references |
+| 0.3 Sandbox | Typed scenes, points/bodies/constraints/forces/contact, editing/multiselect/undo, measurements and scene files |
+| 0.4 Rotation & Space | Inertia/gyroscopes/rotating frames/Foucault/gravity/N-body and spatial 3D |
+| 0.5 Fields & Waves | Wave equations/interference/diffraction, EM fields/dynamics, geometric optics and field rendering |
+| 0.6 Advanced Physics | Thermal/statistical/molecular physics, nonlinear oscillations and chaos |
+| 0.7 Scientific Workbench | Fits/FFT/statistics/calculus/uncertainties, expressions/user ODE, ten labs and report exports |
+| 0.8 Product Completeness | RU/EN, tabs/palette/shortcuts, autosave/recovery/migrations, responsive coherent OLED UI/help |
+| 0.9 Release Candidate | Full user journeys, hostile inputs, profiling/optimization and platform artifacts |
+| 1.0 Stable | All mandatory gates/evidence, 40 distinct accepted experiments, ten labs, independent acceptance and tested published artifacts |
+
+Completed verified groups are committed and pushed. At completed milestones update version/CHANGELOG and publish tested 0.x prereleases. Only a full v1 acceptance permits a stable tag. Never stop because the task queue is empty: audit criteria and decompose the next work.
+
+## Historical wave plan and evidence
+
 
 ## Wave 0 — Discovery (native baseline completed)
 

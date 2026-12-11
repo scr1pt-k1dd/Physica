@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "minimum_experiments": 40,
+  "minimum_labs": 10,
+  "experiments": [
+    {
+      "id": "simple-pendulum",
+      "title": "Nonlinear simple pendulum",
+      "domain": "oscillations",
+      "milestone": "0.1",
+      "task": "FOUND-03",
+      "mathematics": "theta_ddot=-(g/L)sin(theta); AGM period",
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/pendulum-integration-gate.md"
+      ]
+    },
+    {
+      "id": "spring-oscillator",
+      "title": "Hooke oscillator with damping and drive",
+      "domain": "oscillations",
+      "milestone": "0.1",
+      "task": "OSC-SCENARIO-01",
+      "mathematics": "m*x_ddot+c*x_dot+k*x=F*cos(Omega*t)",
+      "status": "accepted",
+      "evidence": [
+        ".planning/reports/oscillator-integration-gate.md"
+      ]
+    },
+    {
+      "id": "projectile",
+      "title": "Uniform-gravity projectile",
+      "domain": "kinematics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "q_ddot=(0,-g); parabolic analytic trajectory",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "linear-drag",
+      "title": "Linear-drag projectile",
+      "domain": "dynamics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "m*v_dot=m*g-b*v; exponential terminal velocity",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "quadratic-drag",
+      "title": "Quadratic-drag projectile",
+      "domain": "dynamics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "m*v_dot=m*g-c*|v|*v; tanh vertical reference",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "inclined-plane",
+      "title": "Sliding friction on an incline",
+      "domain": "dynamics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "a=g*(sin(alpha)-mu*cos(alpha)); downhill domain",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "atwood",
+      "title": "Atwood machine",
+      "domain": "dynamics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "a=(m2-m1)*g/(m1+m2); tension and energy",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "double-pendulum",
+      "title": "Double pendulum",
+      "domain": "chaos",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "Coupled nonlinear Lagrange equations; finite-time refinement",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "coupled-oscillators",
+      "title": "Coupled spring masses",
+      "domain": "oscillations",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "Two coupled equations, independent normal modes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "elastic-collision",
+      "title": "Finite-duration elastic contact",
+      "domain": "dynamics",
+      "milestone": "0.2",
+      "task": "V1-MECH-02",
+      "mathematics": "Repulsive overlap Hooke force; momentum and separation energy",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "rolling-body",
+      "title": "Rolling rigid body down incline",
+      "domain": "rotation",
+      "milestone": "0.4",
+      "task": "V1-ROT-04",
+      "mathematics": "a=g*sin(alpha)/(1+I/(m*r*r)); no-slip constraint",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "torsion-pendulum",
+      "title": "Torsion pendulum",
+      "domain": "rotation",
+      "milestone": "0.4",
+      "task": "V1-ROT-04",
+      "mathematics": "I*theta_ddot=-kappa*theta",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "euler-top",
+      "title": "Torque-free asymmetric top",
+      "domain": "rotation",
+      "milestone": "0.4",
+      "task": "V1-ROT-04",
+      "mathematics": "Euler body-frame angular momentum and quaternion attitude",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "heavy-top",
+      "title": "Heavy gyroscope",
+      "domain": "rotation",
+      "milestone": "0.4",
+      "task": "V1-ROT-04",
+      "mathematics": "Gravity torque about fixed pivot; precession and nutation",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "coriolis",
+      "title": "Motion on a rotating platform",
+      "domain": "noninertial",
+      "milestone": "0.4",
+      "task": "V1-FRAME-04",
+      "mathematics": "Coriolis and centrifugal fictitious forces",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "foucault",
+      "title": "Foucault pendulum",
+      "domain": "noninertial",
+      "milestone": "0.4",
+      "task": "V1-FRAME-04",
+      "mathematics": "Local linear pendulum with latitude-dependent Coriolis coupling",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "kepler",
+      "title": "Two-body Kepler orbit",
+      "domain": "gravity",
+      "milestone": "0.4",
+      "task": "V1-GRAV-04",
+      "mathematics": "Relative inverse-square gravity; orbital elements and Kepler period",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "three-body",
+      "title": "Newtonian three-body gravity",
+      "domain": "gravity",
+      "milestone": "0.4",
+      "task": "V1-GRAV-04",
+      "mathematics": "Pairwise reciprocal forces; barycenter and energy",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "gravity-scattering",
+      "title": "Hyperbolic gravitational scattering",
+      "domain": "gravity",
+      "milestone": "0.4",
+      "task": "V1-GRAV-04",
+      "mathematics": "Unbound orbit and asymptotic deflection experiment",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "restricted-three-body",
+      "title": "Circular restricted three-body",
+      "domain": "gravity",
+      "milestone": "0.4",
+      "task": "V1-GRAV-04",
+      "mathematics": "Synodic frame and Jacobi integral; Lagrange points",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "string-wave",
+      "title": "Vibrating string modes",
+      "domain": "waves",
+      "milestone": "0.5",
+      "task": "V1-WAVE-05",
+      "mathematics": "1D wave equation with boundary conditions and CFL contract",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "dispersive-chain",
+      "title": "Dispersive mass-spring wave chain",
+      "domain": "waves",
+      "milestone": "0.5",
+      "task": "V1-WAVE-05",
+      "mathematics": "Discrete spatial lattice dispersion relation",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "wave-interference",
+      "title": "Two-source wave interference",
+      "domain": "waves",
+      "milestone": "0.5",
+      "task": "V1-WAVE-05",
+      "mathematics": "Complex wave superposition and intensity field",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "single-slit",
+      "title": "Single-slit Fraunhofer diffraction",
+      "domain": "optics",
+      "milestone": "0.5",
+      "task": "V1-OPTICS-05",
+      "mathematics": "sinc-squared intensity; far-field validity",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "double-slit",
+      "title": "Young double-slit experiment",
+      "domain": "optics",
+      "milestone": "0.5",
+      "task": "V1-OPTICS-05",
+      "mathematics": "Finite-slit diffraction envelope and interference visibility",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "ray-interface",
+      "title": "Ray reflection and refraction",
+      "domain": "optics",
+      "milestone": "0.5",
+      "task": "V1-OPTICS-05",
+      "mathematics": "Snell law, reflection and total internal reflection",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "thin-lens",
+      "title": "Thin-lens imaging",
+      "domain": "optics",
+      "milestone": "0.5",
+      "task": "V1-OPTICS-05",
+      "mathematics": "Paraxial lens equation, ray construction and magnification",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "electrostatic-charges",
+      "title": "Electrostatic charge field",
+      "domain": "electrodynamics",
+      "milestone": "0.5",
+      "task": "V1-EM-05",
+      "mathematics": "Coulomb vector superposition and potential",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "electric-dipole",
+      "title": "Dipole in an electric field",
+      "domain": "electrodynamics",
+      "milestone": "0.5",
+      "task": "V1-EM-05",
+      "mathematics": "Torque=p cross E and potential=-p dot E",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "cyclotron",
+      "title": "Charged particle in magnetic field",
+      "domain": "electrodynamics",
+      "milestone": "0.5",
+      "task": "V1-EM-05",
+      "mathematics": "Lorentz force; cyclotron radius and frequency",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "crossed-fields",
+      "title": "Crossed electric and magnetic fields",
+      "domain": "electrodynamics",
+      "milestone": "0.5",
+      "task": "V1-EM-05",
+      "mathematics": "Lorentz dynamics and E cross B drift",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "rlc",
+      "title": "Driven RLC circuit",
+      "domain": "electrodynamics",
+      "milestone": "0.5",
+      "task": "V1-EM-05",
+      "mathematics": "L*q_ddot+R*q_dot+q/C=V(t); electrical units and energy",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "newton-cooling",
+      "title": "Newton cooling",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-THERMO-06",
+      "mathematics": "T_dot=-k*(T-Tambient); exponential reference",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "thermal-exchange",
+      "title": "Coupled thermal reservoirs",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-THERMO-06",
+      "mathematics": "Finite heat capacities; conserved total thermal energy",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "heat-diffusion",
+      "title": "One-dimensional heat diffusion",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-THERMO-06",
+      "mathematics": "Heat PDE with boundary conditions and stable discretization",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "ideal-gas-cycle",
+      "title": "Ideal gas piston and cycle",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-THERMO-06",
+      "mathematics": "First law, pV=nRT and explicit process constraints",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "molecular-gas",
+      "title": "Molecular gas dynamics",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-MD-06",
+      "mathematics": "Pair forces/collisions, seeded initialization, temperature statistics",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "van-der-waals",
+      "title": "Van der Waals isotherms",
+      "domain": "thermodynamics",
+      "milestone": "0.6",
+      "task": "V1-THERMO-06",
+      "mathematics": "Nonideal EOS and thermodynamic domain/stability",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "duffing",
+      "title": "Duffing nonlinear oscillator",
+      "domain": "chaos",
+      "milestone": "0.6",
+      "task": "V1-CHAOS-06",
+      "mathematics": "Cubic restoring force; bistability and Poincare sampling",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "lorenz",
+      "title": "Lorenz convection system",
+      "domain": "chaos",
+      "milestone": "0.6",
+      "task": "V1-CHAOS-06",
+      "mathematics": "Three coupled ODEs; equilibria and finite-time validation",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "van-der-pol",
+      "title": "Van der Pol limit cycle",
+      "domain": "chaos",
+      "milestone": "0.6",
+      "task": "V1-CHAOS-06",
+      "mathematics": "Nonlinear damping and limit-cycle amplitude",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "logistic-map",
+      "title": "Logistic map bifurcations",
+      "domain": "chaos",
+      "milestone": "0.6",
+      "task": "V1-CHAOS-06",
+      "mathematics": "Discrete recurrence with invariant domain and Lyapunov diagnostic",
+      "status": "planned",
+      "evidence": []
+    }
+  ],
+  "labs": [
+    {
+      "id": "pendulum-gravity",
+      "title": "Measure g from pendulum periods",
+      "experiment": "simple-pendulum",
+      "task": "V1-LAB-01",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "spring-stiffness",
+      "title": "Determine spring stiffness",
+      "experiment": "spring-oscillator",
+      "task": "V1-LAB-02",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "viscous-damping",
+      "title": "Estimate a damping coefficient",
+      "experiment": "linear-drag",
+      "task": "V1-LAB-03",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "projectile-range",
+      "title": "Measure projectile range and uncertainty",
+      "experiment": "projectile",
+      "task": "V1-LAB-04",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "momentum",
+      "title": "Test momentum conservation in collisions",
+      "experiment": "elastic-collision",
+      "task": "V1-LAB-05",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "normal-modes",
+      "title": "Measure coupled normal-mode frequencies",
+      "experiment": "coupled-oscillators",
+      "task": "V1-LAB-06",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "inertia",
+      "title": "Determine a moment of inertia",
+      "experiment": "torsion-pendulum",
+      "task": "V1-LAB-07",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "kepler-law",
+      "title": "Test Kepler third law",
+      "experiment": "kepler",
+      "task": "V1-LAB-08",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "refraction-index",
+      "title": "Measure refractive index",
+      "experiment": "ray-interface",
+      "task": "V1-LAB-09",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "cooling-rate",
+      "title": "Fit a thermal relaxation rate",
+      "experiment": "newton-cooling",
+      "task": "V1-LAB-10",
+      "status": "planned",
+      "evidence": []
+    }
+  ]
+}

@@ -19,3 +19,7 @@ The original publication report and checksums remain historical evidence of the 
 ## Continuation
 
 When GitHub is reachable, verify the active identity with `gh api user --jq .login` and inspect account/repository access before continuing publication or CI. Logging in with another account does not change ownership of `jxzrx/Physica` or resolve that repository owner's recorded billing lock. For any publication using the existing preview, download the original assets and check both recorded digests in [github-release.md](github-release.md); local archive copies no longer exist. Preserve the original release/tag and the existing README edit.
+
+## Verified continuation
+
+Codex network access is enabled, GitHub API confirms `scr1pt-k1dd` with ADMIN access, and origin is now the new repository; old-origin retains the historical account. The v0.1.0 preview is published at https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.1.0. The original source tag and both original assets were reused, uploaded, downloaded again and SHA-256 checked against github-release.md. The recovered package directory is dist/v0.1.0-original; verified download is dist/v0.1.0-new-account-verified. Historical network/billing statements above describe earlier sessions. New-account CI passed Linux/Windows/WASM; macOS runner unavailable and retried.

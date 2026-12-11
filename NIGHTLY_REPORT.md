@@ -1,5 +1,16 @@
 # Physica development report
 
+## Autonomous v1 continuation — 2026-12-11
+
+Canonical repository is https://github.com/scr1pt-k1dd/Physica; `origin` points there, `old-origin` retains the former account. `integrate/v1-road` tracks `origin/integrate/v1-road`. `gh` API identity and ADMIN access are confirmed inside Codex. Preview v0.1.0 is published in the new repository with the original archive and checksum assets; freshly downloaded files match recorded digests. No production code/tag was changed for that copy.
+
+The full user-authorized v1 scope supersedes historical reduced stable targets. Criteria, gap analysis, execution plan, 42 candidate experiment identities and ten lab identities are recorded; 79 tasks validate with acyclic dependencies. Only two distinct experiments currently have accepted evidence, and no lab does. A read-only architecture/science reviewer checked scope coverage. Two coding agents implement V1-NUM-02 and V1-MECH-02 in isolated numerics/mechanics worktrees; root owns workbench integration. Cargo is serialized with `-j 2`.
+
+CI 48816364004 completed Linux x86_64 and Windows x86_64 workspace test/Clippy/build plus WASM kernel compilation. The macOS job did not acquire a hosted ARM64 runner (capacity annotation), with no source failure. Failed job rerun was requested; native GUI execution on those hosted platforms is not established. Infrastructure does not block kernel work.
+
+Next: integrate four new solvers with explicit mechanical suitability, eight real mechanics models, solver persistence/migration and generic observed-data views/plots. Review numerical/model changes in batches, complete focused checks then workspace gates/native smoke. Commit/push each verified group. At completed milestones update version/CHANGELOG/tag/prerelease with only tested binary assets. Continue immediately until all v1 criteria or a recorded technical session limit; an empty ready queue is never completion.
+
+
 **Run started:** 2026-12-11. **Status:** first GitHub prerelease published; broader product/stable-release development remains in progress.
 
 ## Current verified checkpoint

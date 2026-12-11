@@ -6,7 +6,7 @@ Physica is an interactive desktop environment for physical simulations. Run a no
 
 ## First preview
 
-Download the [0.1.0 preview release](https://github.com/jxzrx/Physica/releases/tag/v0.1.0), including the Linux ARM64 package and SHA-256 checksums.
+Download the [0.1.0 preview release](https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.1.0), including the Linux ARM64 package and SHA-256 checksums.
 
 Version 0.1.0 is a prerelease. The available native package targets **Linux ARM64 (aarch64)** and is tested on the documented Arch Linux/Wayland host. It requires a graphical session and the system graphics libraries; it is not a universal Linux binary. Other platforms can build from source, but their native execution has not been verified here.
 
@@ -35,7 +35,7 @@ On Linux, the native UI uses eframe/winit; Wayland and X11 development packages 
 
 ## Project status
 
-The tested pendulum and oscillator workflows have independent scientific/source reviews and 144 passing workspace tests. The remaining mechanics/editor, performance and stable-release work is tracked in [`.planning/STATE.md`](.planning/STATE.md) and [`NIGHTLY_REPORT.md`](NIGHTLY_REPORT.md). See [`DEVELOPMENT.md`](DEVELOPMENT.md) for contributor guidance.
+The tested pendulum and oscillator workflows have independent scientific/source reviews and 144 passing workspace tests. The full v1.0 scope (40 distinct experiments, scene sandbox, ten labs and scientific workbench) is defined in [release criteria](docs/V1_RELEASE_CRITERIA.md). Remaining work is tracked in [`.planning/STATE.md`](.planning/STATE.md) and [`NIGHTLY_REPORT.md`](NIGHTLY_REPORT.md). See [`DEVELOPMENT.md`](DEVELOPMENT.md) for contributor guidance.
 
 See the [workbench guide](docs/USER_GUIDE.md) for controls, project semantics and
 the difference between graph previews and complete scientific recordings.
