@@ -309,3 +309,71 @@ fn nonfinite_dimensions_overflow_and_unresolved_attitude_fail_at_boundaries() {
         }
     }
 }
+
+#[test]
+fn default_heavy_top_ten_seconds_refines_with_bounded_norm_energy_and_vertical_momentum() {
+    // The catalogue retains 10 s with dt=.002 (5000 steps). This checks its
+    // numerical horizon separately from the runtime's retained-output budget.
+    let model = RotationModel::new(RotationExperiment::HeavyTop).expect("default heavy top");
+    let initial = model.initial_state().expect("initial");
+    let initial_energy = value(&model, 0.0, &initial, "total_energy");
+    let initial_lz = value(&model, 0.0, &initial, "angular_momentum_z");
+    let mut coarse = initial.clone();
+    let mut fine = initial.clone();
+    let mut reference = initial;
+    let mut max_quaternion_error = 0.0f64;
+    let mut max_omega_error = 0.0f64;
+    let mut max_position_error = 0.0f64;
+    let mut max_fine_quaternion_error = 0.0f64;
+    let mut max_norm_error = 0.0f64;
+    let mut max_energy_error = 0.0f64;
+    let mut max_lz_error = 0.0f64;
+    for i in 0..5000 {
+        coarse = Rk4
+            .advance(&model, i as f64 * 0.002, &coarse, 0.002)
+            .expect("coarse step")
+            .state;
+        for substep in 0..2 {
+            fine = Rk4
+                .advance(&model, (2 * i + substep) as f64 * 0.001, &fine, 0.001)
+                .expect("fine step")
+                .state;
+        }
+        for substep in 0..4 {
+            reference = Rk4
+                .advance(
+                    &model,
+                    (4 * i + substep) as f64 * 0.0005,
+                    &reference,
+                    0.0005,
+                )
+                .expect("reference step")
+                .state;
+        }
+        let t = (i + 1) as f64 * 0.002;
+        max_quaternion_error = max_quaternion_error.max(error(&coarse[..4], &reference[..4]));
+        max_fine_quaternion_error =
+            max_fine_quaternion_error.max(error(&fine[..4], &reference[..4]));
+        max_omega_error = max_omega_error.max(error(&coarse[4..], &reference[4..]));
+        max_norm_error = max_norm_error.max((quaternion_norm(&coarse[..4]) - 1.0).abs());
+        max_energy_error = max_energy_error
+            .max((value(&model, t, &coarse, "total_energy") - initial_energy).abs());
+        max_lz_error =
+            max_lz_error.max((value(&model, t, &coarse, "angular_momentum_z") - initial_lz).abs());
+        let coarse_axis =
+            quaternion_axes(unit_quaternion(&coarse[..4]).expect("coarse attitude"))[2];
+        let reference_axis =
+            quaternion_axes(unit_quaternion(&reference[..4]).expect("reference attitude"))[2];
+        max_position_error = max_position_error.max(0.4 * error(&coarse_axis, &reference_axis));
+    }
+    eprintln!(
+        "default 10s heavy top: max q={max_quaternion_error:.9e}, fine q={max_fine_quaternion_error:.9e}, omega={max_omega_error:.9e} rad/s, position={max_position_error:.9e} m, norm={max_norm_error:.9e}, energy={max_energy_error:.9e} J, Lz={max_lz_error:.9e} kg*m^2/s"
+    );
+    assert!(max_quaternion_error < 1e-6);
+    assert!(max_omega_error < 1e-5);
+    assert!(max_position_error < 1e-6);
+    assert!(max_quaternion_error > 12.0 * max_fine_quaternion_error);
+    assert!(max_norm_error < 1e-7);
+    assert!(max_energy_error < 1e-6);
+    assert!(max_lz_error < 1e-6);
+}

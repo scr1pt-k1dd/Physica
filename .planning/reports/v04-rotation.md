@@ -57,3 +57,34 @@ observation-only spatial and existing 2D views, all native save/reopen/full CSV
 journeys and workspace gates. No new experiment is counted accepted by this
 source-only handoff; no publication, universal conservation or long-horizon
 trajectory claim is made.
+
+## Default heavy-top 10 s output-grid follow-up
+
+Root's full workflow found that 10001 retained observations at dt=.001 exceed
+the existing 64 MiB recording budget at step 9271. Root chose dt=.002 and 5000
+steps, preserving the complete 10 s horizon with fewer stored output samples.
+No model equation, norm guard, assertion or runtime memory cap was relaxed.
+
+The supplemental owned test advances default HeavyTop at .002/.001/.0005 s and
+compares all 5000 shared endpoints through 10 s. The .0005 result is a numerical
+reference; this implementer-authored convergence check is not independent science
+verification. The earlier exact steady-heavy-top fixture remains independently
+derived. Executed command:
+`cargo test -p physica-classical --locked -j 2 default_heavy_top_ten_seconds -- --nocapture`
+PASS, using the exclusive root-granted Cargo slot, then released.
+
+| Maximum over 0–10 s | dt=.002 result |
+| --- | ---: |
+| Quaternion component error vs .0005 | 4.245342918e-7 |
+| Body angular-rate component error vs .0005 | 1.402105674e-6 rad/s |
+| CM coordinate error vs .0005 | 1.636562330e-7 m |
+| Absolute unprojected norm drift | 2.690784595e-9 |
+| Total mechanical-energy drift | 7.407271241e-8 J |
+| World vertical-angular-momentum drift | 2.433447488e-8 kg*m²/s |
+
+At dt=.001 the maximum quaternion component error against .0005 is
+2.509789796e-8, giving a refinement ratio 16.915. Assertions retain explicit
+finite-time budgets and require >12 refinement; no broad precision guarantee
+follows. All relevant RK4 stage norms stayed inside the existing 1e-3 domain.
+The test adds no runtime/retained-memory implementation dependency; root owns
+full recording/export acceptance of the revised catalogue preset.
