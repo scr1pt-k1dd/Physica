@@ -1,7 +1,15 @@
 //! Human-readable, versioned project documents. These are not simulation checkpoints.
 #![forbid(unsafe_code)]
 
+mod document;
 mod export;
+mod scene_export;
+pub use scene_export::{save_scene_observations_csv, scene_observations_csv};
+mod scene;
+pub use document::{
+    CURRENT_DOCUMENT_SCHEMA_VERSION, DocumentRunSettings, PhysicaDocument, ProjectContent,
+    SceneRunSettings, document_from_json, document_to_json, load_document, save_document_atomic,
+};
 pub use export::{observations_csv, save_observations_csv};
 
 use std::{
@@ -120,13 +128,19 @@ fn decode_project(bytes: &[u8]) -> Result<PhysicaProject> {
             "project file exceeds 8 MiB limit".into(),
         ));
     }
+    let value = document::strict_json_value(bytes)?;
+    if value
+        .get("schema_version")
+        .and_then(serde_json::Value::as_u64)
+        == Some(3)
+    {
+        return document::experiment_project_from_value(value);
+    }
     // serde_json retains its default recursion guard. Never enable unbounded_depth
     // for project files supplied by users.
     // Decode the original bytes into the typed DTO first, retaining serde's
     // duplicate known-field detection at every typed boundary.
     let mut project: PhysicaProject = serde_json::from_slice(bytes)
-        .map_err(|error| PhysicsError::Model(format!("invalid project JSON: {error}")))?;
-    let value: serde_json::Value = serde_json::from_slice(bytes)
         .map_err(|error| PhysicsError::Model(format!("invalid project JSON: {error}")))?;
     if project.schema_version == 1 {
         if value.get("solver").is_some() {

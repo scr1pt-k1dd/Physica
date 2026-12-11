@@ -5,6 +5,7 @@ mod error;
 mod model;
 mod observation;
 mod scene;
+mod scene_dynamics;
 mod solver;
 mod units;
 
@@ -21,3 +22,9 @@ pub use scene::{
 pub use units::Dimension;
 
 pub use solver::{SolverConfig, SolverDiagnostics, SolverMethod};
+
+pub use scene_dynamics::{
+    SceneBodyState2d, SceneConstraintKind2d, SceneConstraintRow2d, SceneDynamics2d,
+    SceneJacobian2d, SceneJacobianBody2d, SceneMass2d, SceneRowId2d, SceneRowImpulse2d,
+    SceneSolverSettings2d, SceneState2d, SceneStepDiagnostics2d, SceneStepResult2d, SceneWrench2d,
+};

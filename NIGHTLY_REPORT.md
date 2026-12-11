@@ -1,5 +1,22 @@
 # Physica development report
 
+## 0.3 sandbox accepted locally; release gates in progress — 2026-12-11
+
+Scene schema-3, bounded planar physics/stepping, worker lifecycle, editor and
+measurements are integrated in this isolated worktree. Independent document,
+physics and final integration reviews found no remaining scoped blocker after
+four boundary/UI fixes. All 231 existing workspace tests, all-target Clippy,
+formatting and a shipped-scenes reference/export test pass (232 tests total).
+Native create/drag/Undo/Redo/multiselect/ruler/protractor/inspector/save/reopen,
+activation/run/pause and full CSV are accepted at 737 and 1488 logical widths.
+The 132-sample/4884-row export matches the vertical spring reference over 1.31 s;
+native resave is byte-identical. See `.planning/reports/v03-integration.md`.
+
+Next concrete step: finish optimized workspace tests/build and native smoke,
+commit the accepted layers, package exact 0.3.0 source, publish and verify assets.
+V1-GATE-03 remains in progress. v0.2.0 is still the latest published milestone;
+10/40 distinct experiments and 0/10 labs remain the accepted inventory.
+
 ## 0.3 authored domain integrated — 2026-12-11
 
 Approved `.planning/contracts/scene-authoring.md` after independent review.

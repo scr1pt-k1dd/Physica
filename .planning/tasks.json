@@ -1145,7 +1145,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "V1-GATE-02"
       ],
@@ -1163,13 +1163,13 @@
         "Strict scene schema migration and original-file preservation"
       ],
       "verification_commands": [
-        "Targeted analytical/functional tests for V1-SCENE-03",
-        "Targeted headless and integration checks"
+        "cargo test -p physica-core -p physica-project --locked -j 2",
+        "Independent document review: v03-documents-review.md"
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
       ],
-      "report": ".planning/reports/v1-scene-contract.md"
+      "report": ".planning/reports/v03-documents.md"
     },
     {
       "id": "V1-CONTACT-03",
@@ -1178,13 +1178,14 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "backlog",
+      "status": "verified",
       "depends_on": [
         "V1-SCENE-03"
       ],
       "estimated_complexity": "L",
       "owned_paths": [
         "crates/physica-classical/",
+        "crates/physica-integrators/",
         "crates/physica-runtime/"
       ],
       "deliverables": [
@@ -1196,12 +1197,14 @@
         "Correct unilateral threads, hinges, external force units and stable fixed stepping"
       ],
       "verification_commands": [
-        "Targeted analytical/functional tests for V1-CONTACT-03",
-        "Independent science review"
+        "cargo test -p physica-classical -p physica-integrators -p physica-runtime --locked -j 2",
+        "Independent science review: v03-physics-review.md"
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v03-physics-review.md",
+      "integration_owner": "00"
     },
     {
       "id": "V1-EDITOR-03",
@@ -1210,7 +1213,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "backlog",
+      "status": "verified",
       "depends_on": [
         "V1-SCENE-03"
       ],
@@ -1232,7 +1235,9 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v03-editor.md",
+      "integration_owner": "00"
     },
     {
       "id": "V1-MEASURE-03",
@@ -1241,7 +1246,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "backlog",
+      "status": "verified",
       "depends_on": [
         "V1-EDITOR-03",
         "V1-CONTACT-03"
@@ -1265,7 +1270,9 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v03-integration.md",
+      "integration_owner": "00"
     },
     {
       "id": "V1-ROT-04",
@@ -2119,7 +2126,7 @@
       "wave": 3,
       "milestone": "0.3",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-CONTACT-03",
         "V1-EDITOR-03",
@@ -2149,7 +2156,8 @@
       ],
       "risks": [
         "Acceptance requires executed evidence; planned inventory entries do not count as delivered."
-      ]
+      ],
+      "report": ".planning/reports/v03-integration.md"
     },
     {
       "id": "V1-GATE-04",
