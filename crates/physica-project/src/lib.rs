@@ -4,13 +4,17 @@
 mod document;
 mod export;
 mod scene_export;
+mod si_unit;
 pub use scene_export::{save_scene_observations_csv, scene_observations_csv};
 mod scene;
 pub use document::{
     CURRENT_DOCUMENT_SCHEMA_VERSION, DocumentRunSettings, PhysicaDocument, ProjectContent,
     SceneRunSettings, document_from_json, document_to_json, load_document, save_document_atomic,
 };
-pub use export::{observations_csv, save_observations_csv};
+pub use export::{
+    observations_csv, observations_csv_compact, save_observations_csv,
+    save_observations_csv_compact,
+};
 
 use std::{
     fs,

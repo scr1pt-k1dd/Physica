@@ -172,3 +172,7 @@ Next: integrate four new solvers with explicit mechanical suitability, eight rea
 3. Resolve native Linux dependencies only when a concrete build error identifies a missing requirement; no sudo is available.
 4. Independent physical review must remain separate from model implementation.
 5. Update this report and `.planning/STATE.md` after each verified integration.
+
+Model/frame integration committed as e8b907a; post-integration classical tests
+pass and source is pushed. Compact CSV/SI parser integration now joins that
+reviewed boundary; both CSV policies and the 4096/4097 tolerance limit pass.

@@ -157,3 +157,7 @@ See `docs/ARCHITECTURE.md`, `docs/PHYSICS_CONVENTIONS.md`, `docs/NUMERICAL_METHO
 - Non-UI clippy passed: `CARGO_BUILD_JOBS=2 cargo clippy -j 2 -p physica-core -p physica-integrators -p physica-classical -p physica-runtime -p physica-analysis -p physica-project --all-targets -- -D warnings`.
 - Native debug UI and the tested Wayland file workflow pass. Plot selection, analytical comparison and 100 m camera fitting are integrated and accepted in their documented scope. The optimized executable build/test/native-smoke and local archive gates pass; the 0.1.0 prerelease and both remote assets are verified. Hosted CI cannot start due to the account billing lock. Other-OS execution and signing remain unverified.
 - Worktree parallelism should be limited to at most 2 active code agents, no concurrent Cargo compilation. Leave wide review/research tasks independent.
+
+Model/frame integration committed as e8b907a; post-integration classical tests
+pass and source is pushed. Compact CSV/SI parser integration now joins that
+reviewed boundary; both CSV policies and the 4096/4097 tolerance limit pass.

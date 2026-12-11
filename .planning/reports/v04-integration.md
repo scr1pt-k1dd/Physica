@@ -51,3 +51,7 @@ captured and reviewed. Gravity/frame display batches, picking/refit, final proje
 readback and package/native smoke remain in progress. No release is published
 until those checks complete. Inventory stays at 10 accepted experiments/zero labs
 until native acceptance is closed. v0.3.0 remains immutable at 25bddfe.
+
+Model/frame integration committed as e8b907a; post-integration classical tests
+pass and source is pushed. Compact CSV/SI parser integration now joins that
+reviewed boundary; both CSV policies and the 4096/4097 tolerance limit pass.
