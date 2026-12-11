@@ -10,9 +10,9 @@ license.workspace = true
 crossbeam-channel.workspace = true
 physica-core = { path = "../physica-core" }
 physica-integrators = { path = "../physica-integrators" }
+physica-classical = { path = "../physica-classical" }
 serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
 approx.workspace = true
-physica-classical = { path = "../physica-classical" }

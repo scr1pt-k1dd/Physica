@@ -3,9 +3,11 @@
 
 mod adaptive;
 mod mechanical;
+mod scene;
 
 pub use adaptive::{AdaptiveConfig, AdaptiveDiagnostics, AdaptiveRk45, AdaptiveStepResult};
 pub use mechanical::{Leapfrog, SemiImplicitEuler, VelocityVerlet};
+pub use scene::{SCENE_SOLVER_ID, SCENE_SOLVER_VERSION, step_scene};
 
 use physica_core::{OdeModel, PhysicsError, Result, validate_state, validate_time};
 

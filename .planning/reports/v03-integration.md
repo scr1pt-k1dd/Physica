@@ -65,13 +65,19 @@ reopened captures were replaced using a persistent pointer and inspected.
 - Formatting / whitespace: PASS.
 - Workspace debug tests: PASS, 231; shipped-scene document/reference/export test:
   PASS, one additional fixture (spring and unequal disk impact), total 232.
-- Workspace all-target Clippy: PASS; final metadata/example rerun pending.
+- Workspace all-target Clippy: PASS on final 0.3.0 source, including examples.
 - Independent reviewer regressions and actual-adapter spring/pendulum/contact,
   activation/failure-preservation, editor and project boundary tests: PASS within
   the workspace gates. Shipped impact reference is (-0.68, 0.12) m/s for
   mA=2, mB=3 kg, incoming (+1,-1) m/s and restitution 0.4.
-- Optimized workspace tests / executable build / final smoke: IN PROGRESS.
-- Source commits, 0.3 package/tag/publication/remote-download verification: PENDING.
+- Optimized workspace tests: PASS, 232. Optimized executable build and native
+  impact smoke: PASS. At t=0.01 s the rendered body impulses are (-3.36,0) and
+  (+3.36,0) N*s, with residual 2.22e-16 m/s and explicitly labelled numerical
+  projection, matching the independent isolated-row reference. Final binary SHA:
+  `5cda329f952f9d837b4e5256f053eb13aef57ea3e6f4982aeb7afd07b3c8660f`.
+- Core/persistence commit: c19f903. Post-integration targeted core/project/physics/
+  integrator/runtime package tests PASS. Remaining source commits and 0.3
+  package/tag/publication/remote-download verification: PENDING.
 
 This planar milestone adds no distinct experiment identities or labs to the v1
 inventory: 10/40 experiments, 0/10 labs. Only disks collide, with no walls/ground,

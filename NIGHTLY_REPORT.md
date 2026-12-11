@@ -12,8 +12,10 @@ activation/run/pause and full CSV are accepted at 737 and 1488 logical widths.
 The 132-sample/4884-row export matches the vertical spring reference over 1.31 s;
 native resave is byte-identical. See `.planning/reports/v03-integration.md`.
 
-Next concrete step: finish optimized workspace tests/build and native smoke,
-commit the accepted layers, package exact 0.3.0 source, publish and verify assets.
+Optimized workspace tests (232), Clippy, build and native unequal-disk impact
+smoke pass. Persistence/core integration committed as c19f903; post-commit core,
+project, physical/integrator/runtime package tests pass. Next: commit remaining
+accepted layers, package exact 0.3.0 source, publish and verify assets.
 V1-GATE-03 remains in progress. v0.2.0 is still the latest published milestone;
 10/40 distinct experiments and 0/10 labs remain the accepted inventory.
 
