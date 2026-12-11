@@ -1,0 +1,64 @@
+{
+  "provenance": "simulated native CSV; independent standard-library parsing and separate Decimal reference",
+  "input_sha256": {
+    "/tmp/physica-v04-heavy-native.csv": "02591e0908fb1daaf62471c001d1cedc202157723626b6098e0e071ba69cbb36",
+    "/tmp/physica-v04-heavy-native.physica": "5794b01858a55b88d1efaba6f3ffd158a0943c711ba67c99a85ca9b92b7150fc",
+    ".planning/reports/v04-heavy-reference.json": "eb7380470f0386869229a019bd498ff5d3dc97f83fa26eac399052f887130164"
+  },
+  "rows": 220044,
+  "samples": 5001,
+  "channels_per_sample": 44,
+  "time_start_s": 0,
+  "time_end_s": 10.0,
+  "dt_s": 0.002,
+  "metadata_rows": 1,
+  "parameters_count": 12,
+  "identity": [
+    "classical.heavy-top",
+    "1",
+    "rk4-fixed",
+    "1",
+    "0.002",
+    "0.4.0",
+    "simulated"
+  ],
+  "project_metadata_equal": true,
+  "all_unit_dimensions_match": true,
+  "all_samples_have_unique_complete_schema": true,
+  "endpoint_position_m": [
+    -0.12828151378774702,
+    -0.13469860631390293,
+    0.35411881999890416
+  ],
+  "reference_endpoint_position_m": [
+    -0.128281368547635,
+    -0.13469865908070275,
+    0.35411885254163816
+  ],
+  "position_absolute_errors_m": [
+    1.4524011202055043e-07,
+    5.27667998184711e-08,
+    3.2542734007545704e-08
+  ],
+  "maximum_position_error_m": 1.4524011202055043e-07,
+  "endpoint_body_angular_rate_rad_s": [
+    -0.4664422646983226,
+    -0.8763651639663685,
+    20.0
+  ],
+  "reference_endpoint_body_angular_rate_rad_s": [
+    -0.4664424489403408,
+    -0.876364130202344,
+    20.0
+  ],
+  "body_angular_rate_absolute_errors_rad_s": [
+    1.8424201819744468e-07,
+    1.033764024493955e-06,
+    0.0
+  ],
+  "maximum_body_angular_rate_error_rad_s": 1.033764024493955e-06,
+  "endpoint_quaternion_norm": 0.9999999973092183,
+  "maximum_quaternion_norm_error": 2.6907817085586316e-09,
+  "maximum_total_energy_change_J": 7.407270530279675e-08,
+  "maximum_vertical_angular_momentum_change_kg_m2_s": 2.4334473325282602e-08
+}

@@ -72,3 +72,15 @@ reopen -> full CSV. Spatial renderer consumes immutable observations, supports
 perspective/depth, orbit/pan/zoom, selection, trajectories and labelled vectors/
 principal axes. Headless physics and 2D presentation remain independent. Accepted
 inventory advances only after actual end-to-end and independent review evidence.
+
+## Integration-owner CSV decision
+
+Full-horizon 0.4 recordings exposed the legacy repeated-JSON CSV exceeding its
+existing 256 MiB cap. Approved additive project API observations_csv_compact and
+save_observations_csv_compact: same long-form SI data and per-row identity, with
+parameters_json_first_row/solver_config_json_first_row columns carrying run-wide
+JSON on the first data row, inherited by subsequent empty cells. Header names
+make this policy explicit. Legacy APIs/schema remain unchanged. UI experiment
+CSV uses compact format; scene CSV retains its schema-3 document format. Preserve
+all accepted samples and limits. Test full built-in horizons, exact per-value
+identity and JSON retention; document import/inheritance in user guide.

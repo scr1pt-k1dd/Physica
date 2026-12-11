@@ -1,5 +1,25 @@
 # Physica development report
 
+## Milestone 0.4 freeze checks — 2026-12-11
+
+Ten models have independently reviewed source and eight independent production
+regressions. Debug/optimized workspace tests pass (268), fmt and Clippy pass;
+actual shipped spatial project/worker/full CSV workflows pass. Optimized native
+heavy-top ten-second CSV independently matches its separate reference. Remaining:
+finish other-model 2D/3D/picking/file native acceptance, commit accepted groups,
+package/tag/publish/download verify, then 0.5. Inventory remains 10/40 experiments,
+0/10 labs until acceptance. See reports/v04-integration.md.
+
+
+## Milestone 0.4 model integration in progress — 2026-12-11
+
+Reviewed rotation and gravity modules integrated as 873e15f/2e2bd31. Frames,
+catalogue and spatial presentation are preserved locally. Root classical tests
+pass: 77 unit, eight existing scene and seven independently authored 0.4 tests.
+Complete extended project/worker/CSV workflow is running; final workspace/native
+acceptance remains. See `.planning/reports/v04-integration.md`. Accepted inventory
+remains 10/40 distinct experiments and 0/10 labs; v0.3.0 is published.
+
 ## Milestone 0.3 published — 2026-12-11
 
 [Physica v0.3.0](https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.3.0)

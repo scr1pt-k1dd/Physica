@@ -1281,7 +1281,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -1314,7 +1314,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -1347,7 +1347,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "V1-GATE-03"
       ],
@@ -2170,7 +2170,7 @@
       "wave": 4,
       "milestone": "0.4",
       "priority": "P1",
-      "status": "backlog",
+      "status": "in_progress",
       "depends_on": [
         "V1-ROT-04",
         "V1-FRAME-04",
