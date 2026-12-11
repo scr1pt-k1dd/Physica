@@ -1,5 +1,10 @@
 # Current project state
 
+## Milestone 0.2 published — 2026-12-11
+
+[Physica v0.2.0](https://github.com/scr1pt-k1dd/Physica/releases/tag/v0.2.0) is published as a prerelease. Tag source `a1c73eb`; both downloaded assets match local and GitHub hashes. Package needs Linux ARM64/glibc 2.43 and graphical libraries. See `.planning/reports/v02-publication.md`. V1-GATE-02 is complete; current next action is 0.3 scene authoring/persistence under the integration-owner-approved contract.
+
+
 ## Recovered Milestone 0.2 acceptance — 2026-12-11
 
 Eight mechanics experiments and four new numerical methods are integrated locally;
